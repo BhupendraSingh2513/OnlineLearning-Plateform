@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   X,
   Menu,
@@ -29,11 +29,8 @@ export default function Sidebar({
       {/* Mobile Overlay */}
       <AnimatePresence>
         {sidebarOpen && (
-          <motion.div
+          <div
             key="overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
-            exit={{ opacity: 0 }}
             onClick={closeSidebar}
             className="fixed inset-0 bg-black z-30 lg:hidden"
           />
@@ -43,12 +40,8 @@ export default function Sidebar({
       {/* Mobile Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (
-          <motion.aside
+          <aside
             key="mobileSidebar"
-            initial={{ x: -320 }}
-            animate={{ x: 0 }}
-            exit={{ x: -320 }}
-            transition={{ type: "spring", stiffness: 120, damping: 18 }}
             className={`fixed top-0 left-0 h-full w-64 z-40 p-5 shadow-lg ${
               darkMode ? "bg-gray-800" : "bg-white"
             } lg:hidden`}
@@ -75,17 +68,16 @@ export default function Sidebar({
                 </button>
               ))}
             </nav>
-          </motion.aside>
+          </aside>
         )}
       </AnimatePresence>
 
       {/* Desktop Sidebar */}
-      <motion.aside
-        animate={{ width: collapsed ? 80 : 256 }}
-        transition={{ duration: 0.25 }}
+      <aside
         className={`hidden lg:flex flex-col h-full p-5 shadow-xl ${
           darkMode ? "bg-gray-800" : "bg-white"
         }`}
+        style={{ width: collapsed ? 80 : 256 }}
       >
         <div className="flex items-center justify-between mb-6">
           {!collapsed && (
@@ -117,7 +109,7 @@ export default function Sidebar({
             </button>
           ))}
         </nav>
-      </motion.aside>
+      </aside>
     </>
   );
 }
