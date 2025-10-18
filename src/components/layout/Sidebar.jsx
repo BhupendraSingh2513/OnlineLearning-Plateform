@@ -6,6 +6,7 @@ import {
   BookOpen,
   Settings,
 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Sidebar({
   sidebarOpen,
@@ -14,11 +15,13 @@ export default function Sidebar({
   setCollapsed,
   darkMode,
 }) {
+  const location = useLocation();
+
   const navItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "Courses", icon: BookOpen },
-    { name: "Assignments", icon: BookOpen },
-    { name: "Settings", icon: Settings },
+    { name: "Dashboard", icon: LayoutDashboard, path: "/" },
+    { name: "Courses", icon: BookOpen, path: "/courses" },
+    { name: "Assignments", icon: BookOpen, path: "/assignments" },
+    { name: "Settings", icon: Settings, path: "/settings" },
   ];
 
   const toggleCollapse = () => setCollapsed((c) => !c);
@@ -32,7 +35,7 @@ export default function Sidebar({
           <div
             key="overlay"
             onClick={closeSidebar}
-            className="fixed inset-0 bg-black z-30 lg:hidden"
+            className="fixed inset-0 bg-black/50 z-30 lg:hidden"
           />
         )}
       </AnimatePresence>
@@ -54,18 +57,23 @@ export default function Sidebar({
             </div>
             <nav className="space-y-3">
               {navItems.map((item) => (
-                <button
+                <Link
                   key={item.name}
+                  to={item.path}
                   onClick={closeSidebar}
-                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
-                    darkMode
+                  className={`flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
+                    location.pathname === item.path
+                      ? darkMode
+                        ? "bg-gray-700 text-indigo-400"
+                        : "bg-indigo-100 text-indigo-600"
+                      : darkMode
                       ? "text-gray-300 hover:text-indigo-400 hover:bg-gray-700"
                       : "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50"
                   }`}
                 >
                   <item.icon className="w-5 h-5" />
                   <span>{item.name}</span>
-                </button>
+                </Link>
               ))}
             </nav>
           </aside>
@@ -74,7 +82,7 @@ export default function Sidebar({
 
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col h-full p-5 shadow-xl ${
+        className={`hidden lg:flex flex-col h-full p-5 shadow-xl transition-all duration-300 ${
           darkMode ? "bg-gray-800" : "bg-white"
         }`}
         style={{ width: collapsed ? 80 : 256 }}
@@ -96,17 +104,22 @@ export default function Sidebar({
 
         <nav className="space-y-2">
           {navItems.map((item) => (
-            <button
+            <Link
               key={item.name}
-              className={`flex items-center w-full gap-3 px-3 py-2 rounded-md transition-colors ${
-                darkMode
+              to={item.path}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
+                location.pathname === item.path
+                  ? darkMode
+                    ? "bg-gray-700 text-indigo-400"
+                    : "bg-indigo-100 text-indigo-600"
+                  : darkMode
                   ? "text-gray-300 hover:text-indigo-400 hover:bg-gray-700"
                   : "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50"
               }`}
             >
               <item.icon className="w-5 h-5" />
               {!collapsed && <span className="truncate">{item.name}</span>}
-            </button>
+            </Link>
           ))}
         </nav>
       </aside>
