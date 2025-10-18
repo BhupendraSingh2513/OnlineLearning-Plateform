@@ -5,6 +5,8 @@ import { Home } from "./components/Home";
 import Dashboard from "./views/pages/Dashboard";
 import Assignments from './views/pages/Assignment';
 import Settings from './views/pages/Settings';
+import MockInterview from './views/pages/MockInterview';
+import Certificates from './views/pages/Certificates';
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
           <Route path="/courses" element={<Courses />} />
           <Route path="/assignments" element={<Assignments/>} />
           <Route path="/settings" element={<Settings/>} />
+          <Route path="/mock-interview" element={<MockInterview/>} />
+          <Route path="/certificates" element={<Certificates/>} />
         </Routes>
       </Layout>
     </Router>

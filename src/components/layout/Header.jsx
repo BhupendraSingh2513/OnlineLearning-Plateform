@@ -1,6 +1,8 @@
-import { Menu, Search, Bell, User, Sun, Moon } from "lucide-react";
+import { Menu, Search, Bell, User, Sun, Moon, LogIn, LogOut, UserPlus } from "lucide-react";
+import { useAuth } from "../../contexts/AuthContext";
 
 export default function Header({ setSidebarOpen, darkMode, setDarkMode }) {
+  const { isAuthenticated, user, openAuthModal, logout } = useAuth();
   const toggleSidebar = () => setSidebarOpen((s) => !s);
   const toggleDarkMode = () => setDarkMode((d) => !d);
 
@@ -50,11 +52,44 @@ export default function Header({ setSidebarOpen, darkMode, setDarkMode }) {
             darkMode ? "text-gray-300" : "text-gray-600"
           }`}
         />
-        <User
-          className={`w-5 h-5 ${
-            darkMode ? "text-gray-300" : "text-gray-600"
-          }`}
-        />
+        
+        {/* Authentication Section */}
+        {isAuthenticated ? (
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block text-right">
+              <p className={`text-sm font-medium ${
+                darkMode ? "text-gray-200" : "text-gray-800"
+              }`}>
+                {user?.name}
+              </p>
+              <p className={`text-xs ${
+                darkMode ? "text-gray-400" : "text-gray-500"
+              }`}>
+                {user?.phoneNumber}
+              </p>
+            </div>
+            <div className="p-2 bg-indigo-100 dark:bg-indigo-900 rounded-full">
+              <User className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            </div>
+            <button
+              onClick={logout}
+              className={`p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
+                darkMode ? "text-gray-300" : "text-gray-600"
+              }`}
+              title="Sign Out"
+            >
+              <LogOut className="w-5 h-5" />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => openAuthModal('login')}
+            className={`flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors`}
+          >
+            <LogIn className="w-4 h-4" />
+            <span className="hidden sm:inline">Sign In</span>
+          </button>
+        )}
       </div>
     </header>
   );
