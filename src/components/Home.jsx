@@ -1,120 +1,245 @@
-import React from 'react'
-import CourseCard from './layout/CourseCard'
-import { BookOpen, TrendingUp, Users, Award } from 'lucide-react'
+import React from "react";
+import CourseCard from "./layout/CourseCard";
+import {
+  BookOpen,
+  TrendingUp,
+  Users,
+  Award,
+  Star,
+  Calendar,
+  Trophy,
+  Zap,
+} from "lucide-react";
 
 export const Home = () => {
+  const stats = [
+    {
+      title: "Courses Enrolled",
+      value: 24,
+      icon: BookOpen,
+      color: "from-blue-500 to-blue-600",
+      bg: "bg-blue-50 dark:bg-blue-900/20",
+    },
+    {
+      title: "Progress",
+      value: "87%",
+      icon: TrendingUp,
+      color: "from-green-500 to-green-600",
+      bg: "bg-green-50 dark:bg-green-900/20",
+    },
+    {
+      title: "Certificates",
+      value: 12,
+      icon: Award,
+      color: "from-purple-500 to-purple-600",
+      bg: "bg-purple-50 dark:bg-purple-900/20",
+    },
+    {
+      title: "Hours Learned",
+      value: 156,
+      icon: Users,
+      color: "from-orange-500 to-red-500",
+      bg: "bg-orange-50 dark:bg-orange-900/20",
+    },
+  ];
+
+  const featuredCourses = [
+    {
+      title: "Advanced React Patterns",
+      category: "Frontend",
+      rating: 4.9,
+      students: 2500,
+      instructor: "Sarah Chen",
+    },
+    {
+      title: "Machine Learning Fundamentals",
+      category: "AI/ML",
+      rating: 4.8,
+      students: 1800,
+      instructor: "Dr. Michael Lee",
+    },
+    {
+      title: "Full-Stack Development",
+      category: "Web Development",
+      rating: 4.7,
+      students: 3200,
+      instructor: "Alex Rodriguez",
+    },
+    {
+      title: "Data Science with Python",
+      category: "Data Science",
+      rating: 4.9,
+      students: 2100,
+      instructor: "Emma Watson",
+    },
+    {
+      title: "Cloud Architecture",
+      category: "DevOps",
+      rating: 4.6,
+      students: 1500,
+      instructor: "James Kim",
+    },
+    {
+      title: "Mobile App Development",
+      category: "Mobile",
+      rating: 4.8,
+      students: 2800,
+      instructor: "Lisa Park",
+    },
+  ];
+
+  const achievements = [
+    {
+      title: "Top Learner",
+      description: "Ranked in top 5% this month",
+      icon: Trophy,
+    },
+    {
+      title: "Streak Master",
+      description: "30-day learning streak",
+      icon: Calendar,
+    },
+    {
+      title: "Knowledge Seeker",
+      description: "Completed 50+ lessons",
+      icon: Star,
+    },
+  ];
+
   return (
-    <>
+    <div className="px-4 sm:px-6 lg:px-8 py-6 w-full max-w-7xl mx-auto">
       {/* Hero Section */}
-      <div className="relative overflow-hidden rounded-2xl mb-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800">
+      <div className="relative overflow-hidden rounded-2xl mb-10 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="relative px-6 py-12 sm:px-8 sm:py-16">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 animate-fade-in-up">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 animate-pulse leading-tight">
               Welcome Back to <span className="text-yellow-300">LearnHub</span>!
             </h1>
-            <p className="text-lg sm:text-xl text-indigo-100 mb-8 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <p className="text-base sm:text-lg lg:text-xl text-indigo-100 mb-8 animate-fade-in-up">
               Continue your learning journey and unlock new possibilities
             </p>
-            <div className="flex flex-wrap justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
-                <BookOpen className="w-5 h-5" />
-                <span className="font-medium">50+ Courses</span>
-              </div>
-              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
-                <Users className="w-5 h-5" />
-                <span className="font-medium">10K+ Students</span>
-              </div>
-              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white">
-                <Award className="w-5 h-5" />
-                <span className="font-medium">Certified Learning</span>
-              </div>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 animate-fade-in-up">
+              {[
+                { icon: BookOpen, label: "50+ Courses" },
+                { icon: Users, label: "10K+ Students" },
+                { icon: Award, label: "Certified Learning" },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2 text-sm sm:text-base text-white hover:bg-white/30 transition-colors"
+                >
+                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span className="font-medium">{item.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 animate-fade-in-up">
+              <button className="w-full sm:w-auto px-8 py-3 bg-white text-indigo-600 font-semibold rounded-full hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                Start Learning Now
+              </button>
             </div>
           </div>
         </div>
+
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-16 translate-x-16"></div>
-        <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
+        <div className="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-white/10 rounded-full -translate-y-10 sm:-translate-y-16 translate-x-10 sm:translate-x-16 animate-bounce"></div>
+        <div className="absolute bottom-0 left-0 w-16 sm:w-24 h-16 sm:h-24 bg-white/10 rounded-full translate-y-6 sm:translate-y-12 -translate-x-6 sm:-translate-x-12 animate-pulse"></div>
       </div>
 
       {/* Stats Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 animate-slide-in">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-              <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-10">
+        {stats.map((item, index) => (
+          <div
+            key={item.title}
+            className={`relative overflow-hidden rounded-2xl shadow-xl p-4 sm:p-6 flex items-center gap-3 sm:gap-4 transition-all duration-300 hover:scale-105 hover:shadow-2xl ${item.bg} border border-gray-200 dark:border-gray-700`}
+          >
+            <div
+              className={`p-3 sm:p-4 rounded-xl bg-gradient-to-r ${item.color} text-white shadow-lg`}
+            >
+              <item.icon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">24</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Courses Enrolled</p>
+              <p className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                {item.value}
+              </p>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                {item.title}
+              </p>
             </div>
           </div>
-        </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 animate-slide-in" style={{ animationDelay: '0.1s' }}>
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-green-100 dark:bg-green-900 rounded-lg">
-              <TrendingUp className="w-6 h-6 text-green-600 dark:text-green-400" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">87%</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Progress</p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 animate-slide-in" style={{ animationDelay: '0.2s' }}>
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
-              <Award className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">12</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Certificates</p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 animate-slide-in" style={{ animationDelay: '0.3s' }}>
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-orange-100 dark:bg-orange-900 rounded-lg">
-              <Users className="w-6 h-6 text-orange-600 dark:text-orange-400" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">156</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Hours Learned</p>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
 
-      {/* Courses Section */}
-      <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Continue Learning</h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              Pick up where you left off and keep advancing your skills
-            </p>
-          </div>
-          <button className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors">
-            View All Courses
-          </button>
-        </div>
-
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {[1, 2, 3, 4, 5, 6].map((course, index) => (
-            <div key={course} className="animate-fade-in-up" style={{ animationDelay: `${0.6 + index * 0.1}s` }}>
-              <CourseCard
-                course={{
-                  title: `Course ${course}`,
-                  category: "Programming",
-                  thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
-                  rating: 4.5,
-                  students: 1200
-                }}
-              />
+      {/* Achievements Section */}
+      <div className="mb-10">
+        <h2 className="text-xl sm:text-2xl font-semibold mb-6 flex flex-wrap items-center gap-2">
+          🏆 Your Achievements
+          <span className="text-sm text-gray-500 dark:text-gray-400">
+            ({achievements.length} unlocked)
+          </span>
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          {achievements.map((achievement, index) => (
+            <div
+              key={achievement.title}
+              className="rounded-2xl shadow-lg p-5 sm:p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+            >
+              <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mb-4 shadow-lg">
+                <achievement.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+              </div>
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                {achievement.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                {achievement.description}
+              </p>
             </div>
           ))}
         </div>
       </div>
-    </>
-  )
-}
+
+      {/* Courses Section */}
+      <div className="animate-fade-in-up">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+              <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-500" />
+              Featured Courses
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
+              Discover our most popular and highly-rated courses
+            </p>
+          </div>
+          <button className="w-full sm:w-auto px-6 py-2 sm:py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg font-medium transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+            View All Courses
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {featuredCourses.map((course, index) => (
+            <div
+              key={course.title}
+              className="animate-fade-in-up"
+              style={{ animationDelay: `${0.4 + index * 0.1}s` }}
+            >
+              <div className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <CourseCard
+                  course={{
+                    title: course.title,
+                    category: course.category,
+                    thumbnail:
+                      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+                    rating: course.rating,
+                    students: course.students,
+                    instructor: course.instructor,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -72,18 +72,18 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, collapsed, setCol
           />
 
           <SidebarDropdown
-            title="Community"
-            icon={communityItems[0].icon}
-            items={communityItems}
+            title="Resources"
+            icon={resourcesItems[0].icon}
+            items={resourcesItems}
             location={location}
             darkMode={darkMode}
             collapsed={collapsed}
           />
 
           <SidebarDropdown
-            title="Resources"
-            icon={resourcesItems[0].icon}
-            items={resourcesItems}
+            title="Community"
+            icon={communityItems[0].icon}
+            items={communityItems}
             location={location}
             darkMode={darkMode}
             collapsed={collapsed}

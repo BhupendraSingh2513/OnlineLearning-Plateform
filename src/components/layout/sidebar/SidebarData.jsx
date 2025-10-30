@@ -13,7 +13,6 @@ import {
 
 export const navItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/" },
-  { name: "Settings", icon: Settings, path: "/settings" },
 ];
 
 export const learningItems = [
