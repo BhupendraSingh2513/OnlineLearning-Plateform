@@ -48,8 +48,20 @@ export default function Layout({ children }) {
             />
 
             {/* Page Content */}
-            <main className="flex-1 overflow-auto p-4 sm:p-6 md:p-8">
-              {children}
+            <main className={`flex-1 overflow-auto p-4 sm:p-6 md:p-8 relative ${
+              darkMode
+                ? "bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"
+                : "bg-gradient-to-br from-gray-50 via-white to-gray-100"
+            }`}>
+              {/* Subtle background pattern */}
+              <div className={`absolute inset-0 opacity-5 ${
+                darkMode
+                  ? "bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_0)]"
+                  : "bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.15)_1px,transparent_0)]"
+              } bg-[length:20px_20px]`}></div>
+              <div className="relative z-10">
+                {children}
+              </div>
             </main>
 
             {/* Footer */}
