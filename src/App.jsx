@@ -16,8 +16,14 @@ import StudyGroups from './views/pages/StudyGroups';
 import Login from './components/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import { JavaScript } from './components/tutorialDocumentation/javaScriptTutorial/JavaScript';
-import RecursiveFunction from './Code';
 import Functions from './components/tutorialDocumentation/javaScriptTutorial/javaScriptLecture/15_Functions';
+import MetadataAndLinking from './components/tutorialDocumentation/htmlTutorial/htmlLecture/17_MetadataAndLinking';
+import ContactFeedbackForm from './components/tutorialDocumentation/htmlTutorial/htmlLecture/18_Project3Contact&FeedbackForm';
+import ResponsiveImages from './components/tutorialDocumentation/htmlTutorial/htmlLecture/19_ResponsiveImages';
+import AccessibilityAndARIA from './components/tutorialDocumentation/htmlTutorial/htmlLecture/20_AccessibilityAndARIA';
+import DataAttributes from './components/tutorialDocumentation/htmlTutorial/htmlLecture/21_DataAttributes';
+import BestPractices from './components/tutorialDocumentation/htmlTutorial/htmlLecture/22_BestPractices';
+import PersonalPortfolio from './components/tutorialDocumentation/htmlTutorial/htmlLecture/23_Project4PersonalPortfolio';
 
 function App() {
   return (
@@ -41,8 +47,7 @@ function App() {
             <Route path="/study-groups" element={<ProtectedRoute><StudyGroups /></ProtectedRoute>} />
             <Route path="/js" element={<ProtectedRoute><JavaScript /></ProtectedRoute>} />
             <Route path="/functions" element={<ProtectedRoute><Functions /></ProtectedRoute>} />
-            {/* <Route path="/js" element={<JavaScript/>} />
-            <Route path="/code" element={<RecursiveFunction/>} /> */}
+            <Route path="/code" element={<PersonalPortfolio/>} />
           </Routes>
         </Layout>
       </Router>
