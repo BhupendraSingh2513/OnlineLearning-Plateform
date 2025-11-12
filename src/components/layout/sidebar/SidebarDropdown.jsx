@@ -38,7 +38,9 @@ export default function SidebarDropdown({
         }`}
         title={collapsed ? title : ""}
       >
-        <Icon className="w-5 h-5" />
+        <Icon className={`${collapsed ? 'w-4 h-4' : 'w-5 h-5'} sm:w-5 sm:h-5`} />
+        {/* eslint-disable-next-line no-unused-vars */}
+        {Icon && null}
         {!collapsed && (
           <>
             <span className="truncate">{title}</span>

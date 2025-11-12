@@ -127,10 +127,10 @@ export default function Help() {
                   We’re available Mon–Fri, 9AM–6PM.
                 </p>
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+919917670067"
                   className="text-indigo-500 hover:underline text-sm"
                 >
-                  +91 12345 67890
+                  +91 9917670067
                 </a>
               </motion.div>
             </div>

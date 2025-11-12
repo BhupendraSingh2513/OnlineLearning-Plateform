@@ -58,7 +58,7 @@ export default function SidebarAuthSection({
               : "text-gray-700 hover:text-red-600 hover:bg-red-50"
           }`}
         >
-          <LogOut className="w-5 h-5" />
+          <LogOut className={`${collapsed ? 'w-4 h-4' : 'w-5 h-5'} sm:w-5 sm:h-5`} />
           {!collapsed && <span>Sign Out</span>}
         </button>
       </div>

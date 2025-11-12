@@ -16,7 +16,7 @@ export default function SidebarNavItem({ item, location, darkMode, collapsed }) 
 
   return (
     <Link to={item.path} className={baseClass}>
-      <item.icon className="w-5 h-5" />
+      <item.icon className={`${collapsed ? 'w-4 h-4' : 'w-5 h-5'} sm:w-5 sm:h-5`} />
       {!collapsed && <span className="truncate">{item.name}</span>}
     </Link>
   );

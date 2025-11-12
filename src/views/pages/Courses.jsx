@@ -58,9 +58,9 @@ export default function Courses() {
         },
         {
           id: 4,
-          title: "Artificial Intelligence with TensorFlow",
-          instructor: "Dr. Arun Mehta",
-          category: "AI & ML",
+          title: "JavaScript Tutorial",
+          instructor: "Bhupendra Singh",
+          category: "JavaScript",
           level: "Advanced",
           rating: 4.9,
           students: 6300,
@@ -68,7 +68,7 @@ export default function Courses() {
           price: "₹599",
           progress: 20,
           thumbnail:
-            "https://images.unsplash.com/photo-1635070041078-e363dbe005cb",
+            "https://st3.depositphotos.com/1350793/13201/i/450/depositphotos_132018578-stock-photo-javascript-concept-with-hand.jpg",
         },
       ]);
     }, 800);
@@ -124,7 +124,7 @@ export default function Courses() {
             <option>All</option>
             <option>Web Development</option>
             <option>Data Science</option>
-            <option>AI & ML</option>
+            <option>JavaScript</option>
             <option>Design</option>
           </select>
 
