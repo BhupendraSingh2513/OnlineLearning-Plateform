@@ -16,9 +16,9 @@ export default function Courses() {
       setCourses([
         {
           id: 1,
-          title: "Full-Stack Web Development Bootcamp",
-          instructor: "John Carter",
-          category: "Web Development",
+          title: "React Tutorial",
+          instructor: "Mr. Bhupendra Singh",
+          category: "React",
           level: "Intermediate",
           rating: 4.8,
           students: 5400,
@@ -26,40 +26,12 @@ export default function Courses() {
           price: "₹499",
           progress: 70,
           thumbnail:
-            "https://images.unsplash.com/photo-1508780709619-79562169bc64",
+            "http://www.goodworklabs.com/wp-content/uploads/2016/10/reactjs.png",
         },
         {
           id: 2,
-          title: "Python for Data Science and Machine Learning",
-          instructor: "Dr. Aisha Singh",
-          category: "Data Science",
-          level: "Beginner",
-          rating: 4.6,
-          students: 7800,
-          duration: "35 hours",
-          price: "₹399",
-          progress: 40,
-          thumbnail:
-            "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-        },
-        {
-          id: 3,
-          title: "UI/UX Design Fundamentals",
-          instructor: "Rachel Kim",
-          category: "Design",
-          level: "Beginner",
-          rating: 4.7,
-          students: 4200,
-          duration: "20 hours",
-          price: "₹299",
-          progress: 90,
-          thumbnail:
-            "https://images.unsplash.com/photo-1587613865763-4b8b0a1b1e59",
-        },
-        {
-          id: 4,
           title: "JavaScript Tutorial",
-          instructor: "Bhupendra Singh",
+          instructor: "Mr. Bhupendra Singh",
           category: "JavaScript",
           level: "Advanced",
           rating: 4.9,
@@ -69,6 +41,34 @@ export default function Courses() {
           progress: 20,
           thumbnail:
             "https://st3.depositphotos.com/1350793/13201/i/450/depositphotos_132018578-stock-photo-javascript-concept-with-hand.jpg",
+        },
+        {
+          id: 3,
+          title: "CSS Tutorial",
+          instructor: "Mr. Bhhupendra Singh",
+          category: "CSS",
+          level: "Beginner",
+          rating: 4.7,
+          students: 4200,
+          duration: "20 hours",
+          price: "₹299",
+          progress: 90,
+          thumbnail:
+            "https://blog.logrocket.com/wp-content/uploads/2022/10/how-create-confetti-effect-css.png?is-pending-load=1",
+        },
+        {
+          id: 4,
+          title: "HTML Tutorial",
+          instructor: "Mr. Bhupendra Singh",
+          category: "HTML",
+          level: "Beginner",
+          rating: 4.6,
+          students: 7800,
+          duration: "35 hours",
+          price: "₹399",
+          progress: 40,
+          thumbnail:
+            "https://html.com/wp-content/uploads/html-hpg-featured-new.png",
         },
       ]);
     }, 800);
@@ -122,10 +122,10 @@ export default function Courses() {
             className="rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm bg-transparent"
           >
             <option>All</option>
-            <option>Web Development</option>
-            <option>Data Science</option>
+            <option>React</option>
             <option>JavaScript</option>
-            <option>Design</option>
+            <option>CSS</option>
+            <option>HTML</option>
           </select>
 
           {/* Sort */}

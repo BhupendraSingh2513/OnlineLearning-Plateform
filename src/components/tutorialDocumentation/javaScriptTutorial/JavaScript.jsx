@@ -59,6 +59,7 @@ const NotFound = () => (
   </div>
 );
 
+// All Js lecture components here
 const lectureComponents = {
   'introduction': Introduction,
   'variables': Variables,

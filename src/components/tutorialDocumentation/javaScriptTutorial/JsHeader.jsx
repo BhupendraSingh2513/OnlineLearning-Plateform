@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
+// import { useNavigate } from "react-router-dom";
 
 const JsHeader = () => {
+  // const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -57,6 +59,7 @@ const JsHeader = () => {
       );
       if (matchingTopic) {
         window.location.hash = matchingTopic.toLowerCase().replace(/ /g, "-");
+        // navigate(`/js#${matchingTopic.toLowerCase().replace(/ /g, "-")}`);
         setSearchQuery("");
       } else {
         alert(`No topic found matching "${searchQuery}". Please try a different search term.`);

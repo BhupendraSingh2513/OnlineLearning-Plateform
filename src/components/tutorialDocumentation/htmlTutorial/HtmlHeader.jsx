@@ -1,0 +1,237 @@
+import React, { useState, useEffect, useRef } from "react";
+import { Search, ChevronDown, Menu, X } from "lucide-react";
+
+const HtmlHeader = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const dropdownRef = useRef(null);
+
+  const topics = [
+    "Introduction",
+    "Setup",
+    "Text Formatting",
+    "Lists Link",
+    "Bio Page",
+    "Block Inline",
+    "Semantic",
+    "Media Embedding",
+    "Figures Caption",
+    "Accessibility",
+    "BlogPage",
+    "Form",
+    "Form Advance",
+    "Form Attributes Validation",
+    "Tables",
+    "Matadata Linking",
+    "Contact Feedback Form",
+    "Responsive Images",
+    "Accessibilitty ARIA",
+    "Data Attributes",
+    "Best Practices",
+    "Portfolio",
+    // "iframes",
+    // "Favicon",
+    // "HTML5 Features",
+  ];
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase().trim();
+      const matchingTopic = topics.find(topic =>
+        topic.toLowerCase().includes(query)
+      );
+      if (matchingTopic) {
+        window.location.hash = matchingTopic.toLowerCase().replace(/ /g, "-");
+        setSearchQuery("");
+      } else {
+        alert(`No topic found matching "${searchQuery}". Please try a different search term.`);
+      }
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (!isDropdownOpen) return;
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        setActiveIndex((prev) => (prev + 1) % topics.length);
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setActiveIndex((prev) =>
+          prev <= 0 ? topics.length - 1 : prev - 1
+        );
+        break;
+      case "Enter":
+        if (activeIndex >= 0) {
+          const topic = topics[activeIndex];
+          window.location.hash = topic.toLowerCase().replace(/ /g, "-");
+          setIsDropdownOpen(false);
+        }
+        break;
+      case "Escape":
+        setIsDropdownOpen(false);
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Close dropdown when clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <header
+      onKeyDown={handleKeyDown}
+      tabIndex="0"
+      className="bg-white text-[#1a5276] shadow-lg sticky top-0 z-50 focus:outline-none"
+    >
+      <div className="w-full flex items-center justify-between px-5 py-4">
+        {/* LOGO */}
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-wide text-[#1a5276]">
+          <span className="text-[#FFD700]">HTML</span> Documentation
+        </h1>
+
+        {/* DESKTOP NAV */}
+        <nav className="hidden md:flex items-center space-x-6 font-medium text-gray-700">
+          <a href="#home" className="hover:text-[#1a5276] transition">
+            Home
+          </a>
+
+          {/* DROPDOWN MENU */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="flex items-center hover:text-[#1a5276] transition focus:outline-none"
+            >
+              Topics <ChevronDown className="ml-1" size={18} />
+            </button>
+
+            {isDropdownOpen && (
+              <div className="absolute top-9 left-0 bg-white border border-gray-300 rounded-md shadow-lg w-56 py-2 z-50 max-h-80 overflow-y-auto">
+                {topics.map((topic, index) => (
+                  <a
+                    key={index}
+                    href={`#${topic.toLowerCase().replace(/ /g, "-")}`}
+                    className={`block px-4 py-2 text-sm transition ${
+                      index === activeIndex
+                        ? "bg-[#f5f7fa] text-[#1a5276]"
+                        : "text-gray-700 hover:bg-[#f5f7fa] hover:text-[#1a5276]"
+                    }`}
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    {topic}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <a href="#about" className="hover:text-[#1a5276] transition">
+            About
+          </a>
+
+          {/* SEARCH BAR */}
+          <form
+            onSubmit={handleSearch}
+            className="flex items-center bg-gray-100 px-3 py-1 rounded-full border border-gray-300"
+          >
+            <input
+              type="text"
+              placeholder="Search topic..."
+              className="bg-transparent text-gray-700 outline-none px-2 w-40 placeholder:text-gray-500"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button type="submit" className="hover:text-[#1a5276]">
+              <Search size={18} />
+            </button>
+          </form>
+        </nav>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden text-[#1a5276] hover:text-[#FFD700]"
+        >
+          {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+
+      {/* MOBILE NAV MENU */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-300 text-center py-4 space-y-3">
+          <a href="#home" className="block text-gray-700 hover:text-[#1a5276]">
+            Home
+          </a>
+
+          {/* DROPDOWN IN MOBILE */}
+          <div>
+            <button
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="flex justify-center items-center w-full text-gray-700 hover:text-[#1a5276] transition focus:outline-none"
+            >
+              Topics <ChevronDown className="ml-1" size={18} />
+            </button>
+
+            {isDropdownOpen && (
+              <div className="mt-2 bg-white rounded-md border border-gray-300 mx-8 max-h-60 overflow-y-auto">
+                {topics.map((topic, index) => (
+                  <a
+                    key={index}
+                    href={`#${topic.toLowerCase().replace(/ /g, "-")}`}
+                    className={`block px-4 py-2 transition ${
+                      index === activeIndex
+                        ? "bg-[#f5f7fa] text-[#1a5276]"
+                        : "text-gray-700 hover:bg-[#f5f7fa] hover:text-[#1a5276]"
+                    }`}
+                    onClick={() => {
+                      setIsDropdownOpen(false);
+                      setIsMenuOpen(false);
+                    }}
+                  >
+                    {topic}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <a href="#about" className="block text-gray-700 hover:text-[#1a5276]">
+            About
+          </a>
+
+          {/* SEARCH INPUT */}
+          <form
+            onSubmit={handleSearch}
+            className="flex items-center justify-center mt-3 space-x-2"
+          >
+            <input
+              type="text"
+              placeholder="Search topic..."
+              className="bg-gray-100 text-gray-700 border border-gray-300 rounded-full px-3 py-1 w-48 placeholder:text-gray-500 outline-none"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button type="submit" className="hover:text-[#1a5276]">
+              <Search size={18} />
+            </button>
+          </form>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default HtmlHeader;

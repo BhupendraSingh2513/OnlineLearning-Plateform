@@ -12,6 +12,8 @@ export default function CourseCard({ course }) {
       onClick={() => {
         if (course.category === "JavaScript") {
           navigate("/js");
+        } else if (course.category === "HTML") {
+          navigate("/html");
         }
       }}
       className={`group rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border transform hover:-translate-y-2 hover:scale-105 cursor-pointer ${
