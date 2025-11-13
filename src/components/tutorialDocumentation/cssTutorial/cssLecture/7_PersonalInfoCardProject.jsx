@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSPersonalInfoCard = () => {
+const PersonalInfoCard = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
       <div className="w-full bg-white shadow-lg border-t-4 border-[#1a5276] p-10 sm:p-12 rounded-none sm:rounded-xl">
@@ -158,4 +158,4 @@ const CSSPersonalInfoCard = () => {
   );
 };
 
-export default CSSPersonalInfoCard;
+export default PersonalInfoCard;

@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSSpecificityAndInheritance = () => {
+const SpecificityAndInheritance = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
       <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
@@ -260,4 +260,4 @@ p {
   );
 };
 
-export default CSSSpecificityAndInheritance;
+export default SpecificityAndInheritance;

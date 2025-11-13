@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSFlexboxNotes = () => {
+const FlexboxNotes = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
 
@@ -226,4 +226,4 @@ const CSSFlexboxNotes = () => {
   );
 };
 
-export default CSSFlexboxNotes;
+export default FlexboxNotes;

@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSFloatAndClear = () => {
+const FloatAndClear = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
 
@@ -175,4 +175,4 @@ const CSSFloatAndClear = () => {
   );
 };
 
-export default CSSFloatAndClear;
+export default FloatAndClear;

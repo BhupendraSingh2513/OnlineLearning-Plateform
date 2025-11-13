@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSFlexboxAdvanced = () => {
+const FlexboxAdvanced = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
 
@@ -158,4 +158,4 @@ const CSSFlexboxAdvanced = () => {
   );
 };
 
-export default CSSFlexboxAdvanced;
+export default FlexboxAdvanced;

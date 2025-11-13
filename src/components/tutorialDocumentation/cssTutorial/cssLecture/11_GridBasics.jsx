@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSGridBasics = () => {
+const GridBasics = () => {
   return (
     <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
 
@@ -163,4 +163,4 @@ const CSSGridBasics = () => {
   );
 };
 
-export default CSSGridBasics;
+export default GridBasics;

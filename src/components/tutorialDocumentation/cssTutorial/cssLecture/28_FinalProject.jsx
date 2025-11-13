@@ -1,6 +1,6 @@
 import React from "react";
 
-const CSSFinalProject = () => {
+const FinalProject = () => {
   return (
     <div className="min-h-screen w-full bg-[#eef2f7] text-[#222]">
 
@@ -219,4 +219,4 @@ button {
   );
 };
 
-export default CSSFinalProject;
+export default FinalProject;

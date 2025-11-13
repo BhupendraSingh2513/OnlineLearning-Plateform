@@ -14,6 +14,8 @@ export default function CourseCard({ course }) {
           navigate("/js");
         } else if (course.category === "HTML") {
           navigate("/html");
+        } else if (course.category === "CSS") {
+          navigate("/css");
         }
       }}
       className={`group rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border transform hover:-translate-y-2 hover:scale-105 cursor-pointer ${
