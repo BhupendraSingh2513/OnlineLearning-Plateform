@@ -12,31 +12,31 @@ const CssHeader = () => {
 "Introduction",
 "Selectors",
 "Colors and Font",
-"Boxmodal",
+"Box Modal",
 "Display and Unit",
-"SpecificityAndInheritance",
-"Project1",
+"Specificity and Inheritance",
+"Project 1",
 "Positioning",
-"FlexboxBasics",
-"FlexboxAdvanced",
-"GridBasics",
-"GridAdvanced",
-"Float_Clear",
-"Project2",
-"ResponsiveDesign",
-"MediaQueries",
-"Variables_Theming",
-"PseudoClasses",
-"FormsButtons",
+"Flexbox Basics",
+"Flexbox Advanced",
+"Grid Basics",
+"Grid Advanced",
+"Float and Clear",
+"Project 2",
+"Responsive Design",
+"Media Queries",
+"Variables and Theming",
+"Pseudo Classes",
+"Forms Buttons",
 "Transitions",
-"Project3",
-"TransformsAnimations",
-"AdvancedFunction",
+"Project 3",
+"Transforms and Animations",
+"Advanced Function",
 "Tailwind",
-"BEM_Method",
+"BEM Method",
 "Debugging",
-"LandingPage",
-"Project4",
+"Landing Page",
+"Project 4",
   ];
 
   const handleSearch = (e) => {
@@ -105,7 +105,7 @@ const CssHeader = () => {
         <div className="w-full flex items-center justify-between px-5 py-4">
           {/* LOGO */}
           <h1 className="text-2xl sm:text-3xl font-bold tracking-wide text-[#1a5276]">
-            <span className="text-[#FFD700]">CSS</span> Documentation
+            <span className="text-[hsl(206,100%,50%)]">CSS</span> Documentation
           </h1>
 
           {/* DESKTOP NAV */}

@@ -10,7 +10,7 @@ const HtmlFooter = () => {
           {/* Footer Top */}
           <div className="flex flex-col sm:flex-row justify-between items-center mb-6">
             <h2 className="text-xl font-semibold text-[#1a5276]">
-              HTML Documentation by <span className="text-[#FFD700]">Bhupendra Singh</span>
+              HTML Documentation by <span className="text-[#ff4800]">Bhupendra Singh</span>
             </h2>
 
             {/* Social Icons */}

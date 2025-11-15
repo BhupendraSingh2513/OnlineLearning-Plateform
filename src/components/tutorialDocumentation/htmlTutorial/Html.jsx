@@ -110,7 +110,7 @@ export const HTML = () => {
   return (
     <>
       <HtmlHeader />
-      <main className="min-h-screen bg-[#f5f7fa]">
+      <main className="min-h-screen bg-[#f5f7fa] dark:bg-gray-900">
         <Suspense fallback={<LoadingSpinner />}>
           <div className="transition-all duration-300 ease-in-out">
             <CurrentComponent />

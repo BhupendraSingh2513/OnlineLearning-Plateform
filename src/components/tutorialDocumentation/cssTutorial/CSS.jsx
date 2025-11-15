@@ -5,7 +5,7 @@ import CssFooter from './cssFooter';
 // Lazy load CSS lecture components for better performance
 const Introduction = React.lazy(() => import('./cssLecture/1_Introduction'));
 const Selectors = React.lazy(() => import('./cssLecture/2_Selectors'));
-const ColorsFont = React.lazy(() => import('./cssLecture/3_ColorsFontsText'));
+const ColorsAndFont = React.lazy(() => import('./cssLecture/3_ColorsFontsText'));
 const Boxmodal = React.lazy(() => import('./cssLecture/4_BoxModel'));
 const DisplayUnit = React.lazy(() => import('./cssLecture/5_DisplayAndUnits'));
 const SpecificityInheritance = React.lazy(() => import('./cssLecture/6_SpecificityAndInheritance'));
@@ -52,56 +52,34 @@ const NotFound = () => (
 
 // CSS lecture components map
 const lectureComponents = {
-  // 'introduction': Introduction,
-  // 'selectors': Selectors,
-  // 'colorsFont': ColorsFont,
-  // 'backgrounds': Backgrounds,
-  // 'borders': Borders,
-  // 'margin-padding': MarginPadding,
-  // 'box-model': BoxModel,
-  // 'flexbox': Flexbox,
-  // 'grid': Grid,
-  // 'position': Position,
-  // 'display': Display,
-  // 'units': Units,
-  // 'specificity': Specificity,
-  // 'transitions': Transitions,
-  // 'animations': Animations,
-  // 'media-queries': MediaQueries,
-  // 'filters': Filters,
-  // 'variables': Variables,
-  // 'tailwind-basics': TailwindBasics,
-
-
-
-'introduction': Introduction,
-'selectors':Selectors,
-'colorsFont':ColorsFont,
-'boxmodal':Boxmodal,
-'displayUnit':DisplayUnit,
-'specificityAndInheritance':SpecificityInheritance,
-'project1':Project1,
-'positioning':Positioning,
-'flexboxBasics':FlexboxBasics,
-'flexboxAdvanced':FlexboxAdvanced,
-'gridBasics':GridBasics,
-'gridAdvanced':GridAdvanced,
-'float_Clear':Float_Clear,
-'project2':Project2,
-'responsiveDesign':ResponsiveDesign,
-'mediaQueries':MediaQueries,
-'variables_Theming':Variables_Theming,
-'pseudoClasses':PseudoClasses,
-'formsButtons':FormsButtons,
-'transitions':Transitions,
-'project3':Project3,
-'transformsAnimations':Transforms_Animations,
-'advancedFunction':AdvancedFunction,
-'tailwind':Tailwind,
-'bEM_Method':BEM_Method,
-'debugging':Debugging,
-'landingPage':LandingPage,
-'project4':Project4,
+  'introduction': Introduction,
+  'selectors': Selectors,
+  'colors-and-font': ColorsAndFont,
+  'box-modal': Boxmodal,
+  'display-and-unit': DisplayUnit,
+  'specificity-and-inheritance': SpecificityInheritance,
+  'project-1': Project1,
+  'positioning': Positioning,
+  'flexbox-basics': FlexboxBasics,
+  'flexbox-advanced': FlexboxAdvanced,
+  'grid-basics': GridBasics,
+  'grid-advanced': GridAdvanced,
+  'float-and-clear': Float_Clear,
+  'project-2': Project2,
+  'responsive-design': ResponsiveDesign,
+  'media-queries': MediaQueries,
+  'variables-and-theming': Variables_Theming,
+  'pseudo-classes': PseudoClasses,
+  'forms-buttons': FormsButtons,
+  'transitions': Transitions,
+  'project-3': Project3,
+  'transforms-and-animations': Transforms_Animations,
+  'advanced-function': AdvancedFunction,
+  'tailwind': Tailwind,
+  'bem-method': BEM_Method,
+  'debugging': Debugging,
+  'landing-page': LandingPage,
+  'project-4': Project4,
 };
 
 export const CSS = () => {

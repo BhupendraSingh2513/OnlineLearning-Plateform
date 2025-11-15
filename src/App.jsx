@@ -18,27 +18,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { JavaScript } from './components/tutorialDocumentation/javaScriptTutorial/JavaScript';
 import { HTML } from './components/tutorialDocumentation/htmlTutorial/Html';
 import { CSS } from './components/tutorialDocumentation/cssTutorial/CSS';
-import ContextApi from './components/tutorialDocumentation/reactTutorial/reactLecture/25_ContextApi';
-import ThemeToggle from './components/tutorialDocumentation/reactTutorial/reactLecture/26_ContextApiProject';
-import ContextApiProject from './components/tutorialDocumentation/reactTutorial/reactLecture/26_ContextApiProject';
-import Redux from './components/tutorialDocumentation/reactTutorial/reactLecture/27_Redux';
-import UseSelector from './components/tutorialDocumentation/reactTutorial/reactLecture/28_UseSelector';
-import UseDispatch from './components/tutorialDocumentation/reactTutorial/reactLecture/29_UseDispatch';
-import ReduxMiniProjects from './components/tutorialDocumentation/reactTutorial/reactLecture/30_ReduxMiniProjects.Jsx';
-import FormsValidation from './components/tutorialDocumentation/reactTutorial/reactLecture/31_FormsValidation';
-import FormsValidationMiniProjects from './components/tutorialDocumentation/reactTutorial/reactLecture/32_FormsValidationMiniProjects';
-import CustomHooks from './components/tutorialDocumentation/reactTutorial/reactLecture/33_CustomHooks';
-import Tailwind from './components/tutorialDocumentation/reactTutorial/reactLecture/34_TailwindCSS';
-import BlogApp from './components/tutorialDocumentation/reactTutorial/reactLecture/35_MiniProject';
-import Crud from './components/tutorialDocumentation/reactTutorial/reactLecture/36_Crud';
-import CrudProjects from './components/tutorialDocumentation/reactTutorial/reactLecture/37_CrudProject';
-import TodoApp from './Code';
-import LocalStorage from './components/tutorialDocumentation/reactTutorial/reactLecture/38_LocalStorage';
-import LoginMock from './components/tutorialDocumentation/reactTutorial/reactLecture/39_LoginMock';
-import FolderStructure from './components/tutorialDocumentation/reactTutorial/reactLecture/40_FolderStructure';
-import ReactDeployment from './components/tutorialDocumentation/reactTutorial/reactLecture/41_ReactDeployment';
-import NetlifyDeployment from './components/tutorialDocumentation/reactTutorial/reactLecture/42_NetlifyDeployment';
-import VercelDeployment from './components/tutorialDocumentation/reactTutorial/reactLecture/43_VercelDeployment';
+import ReactHeader from './components/tutorialDocumentation/reactTutorial/ReactHeader';
+import ReactDocumentation from './components/tutorialDocumentation/reactTutorial/React';
 
 
 function App() {
@@ -64,7 +45,8 @@ function App() {
             <Route path="/js" element={<ProtectedRoute><JavaScript /></ProtectedRoute>} />
             <Route path="/html" element={<ProtectedRoute><HTML/></ProtectedRoute>} />
             <Route path="/css" element={<ProtectedRoute><CSS/></ProtectedRoute>} />
-            <Route path="/code" element={<VercelDeployment/>} />
+            <Route path="/react" element={<ProtectedRoute><ReactDocumentation/></ProtectedRoute>} />
+            <Route path="/code" element={<ReactHeader/>} />
           </Routes>
         </Layout>
       </Router>

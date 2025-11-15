@@ -100,7 +100,7 @@ const HtmlHeader = () => {
       <div className="w-full flex items-center justify-between px-5 py-4">
         {/* LOGO */}
         <h1 className="text-2xl sm:text-3xl font-bold tracking-wide text-[#1a5276]">
-          <span className="text-[#FFD700]">HTML</span> Documentation
+          <span className="text-[#ff4800]">HTML</span> Documentation
         </h1>
 
         {/* DESKTOP NAV */}
