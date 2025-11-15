@@ -1,4 +1,5 @@
-- [ ] Import useNavigate in Tutorials.jsx
-- [ ] Add HTML Tutorial card to mock data
-- [ ] Add onClick handler to navigate to '/html' for HTML card
-- [ ] Test navigation
+# TODO: Fix CSS Dropdown Navigation
+
+## Steps to Complete
+- [x] Update lectureComponents map in CSS.jsx to use kebab-case keys matching the hashes from cssHeader.jsx topics
+- [x] Test the dropdown navigation to ensure options work correctly
