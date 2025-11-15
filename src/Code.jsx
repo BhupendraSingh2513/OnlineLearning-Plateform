@@ -1,47 +1,60 @@
-import React from "react";
+// TodoApp.jsx
+import React, { useState } from "react";
 
-const CSSFilterDemo = () => {
+function TodoApp() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+  const [editIndex, setEditIndex] = useState(null);
+
+  const addTask = () => {
+    if (!task.trim()) return;
+    if (editIndex !== null) {
+      const updated = [...tasks];
+      updated[editIndex] = task;
+      setTasks(updated);
+      setEditIndex(null);
+    } else {
+      setTasks([...tasks, task]);
+    }
+    setTask("");
+  };
+
+  const deleteTask = (i) => setTasks(tasks.filter((_, index) => index !== i));
+
+  const editTask = (i) => {
+    setTask(tasks[i]);
+    setEditIndex(i);
+  };
+
   return (
-    <div className="min-h-screen w-full bg-gray-100 py-10 px-6">
-      <h1 className="text-3xl font-bold text-center text-blue-700 mb-10">
-        🎨 CSS Filter Effects – Demo
-      </h1>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-5xl mx-auto">
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter blur-sm mx-auto rounded" />
-          <p className="mt-4 font-semibold">Blur</p>
-        </div>
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter grayscale mx-auto rounded" />
-          <p className="mt-4 font-semibold">Grayscale</p>
-        </div>
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter brightness-150 mx-auto rounded" />
-          <p className="mt-4 font-semibold">Brightness</p>
-        </div>
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter contrast-150 mx-auto rounded" />
-          <p className="mt-4 font-semibold">Contrast</p>
-        </div>
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter hue-rotate-90 mx-auto rounded" />
-          <p className="mt-4 font-semibold">Hue Rotate</p>
-        </div>
-
-        <div className="text-center">
-          <img src="https://picsum.photos/250" className="filter saturate-200 mx-auto rounded" />
-          <p className="mt-4 font-semibold">Saturate</p>
-        </div>
-
+    <div className="p-6 max-w-lg mx-auto">
+      <h1 className="text-3xl font-bold text-blue-600 mb-4">📝 To-Do App</h1>
+      <div className="flex gap-2 mb-4">
+        <input
+          type="text"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          placeholder="Enter task"
+          className="border p-2 rounded w-full"
+        />
+        <button onClick={addTask} className="bg-blue-500 text-white px-4 py-2 rounded">
+          {editIndex !== null ? "Update" : "Add"}
+        </button>
       </div>
+
+      <ul>
+        {tasks.map((t, i) => (
+          <li key={i} className="flex justify-between p-2 border-b">
+            {t}
+            <div>
+              <button onClick={() => editTask(i)} className="bg-yellow-400 text-white px-2 py-1 mr-2 rounded">Edit</button>
+              <button onClick={() => deleteTask(i)} className="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
-};
+}
 
-export default CSSFilterDemo;
+export default TodoApp;
