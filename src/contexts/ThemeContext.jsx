@@ -1,33 +1,33 @@
 import { createContext, useState, useEffect } from "react";
 
-// Create Theme Context
-export const ThemeContext = createContext();
+// Create Theme Context with default value
+export const ThemeContext = createContext({
+  darkMode: false,
+  setDarkMode: () => {},
+  toggleDarkMode: () => {},
+});
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(() => {
-    // Load dark mode preference from localStorage
-    const savedDarkMode = localStorage.getItem('darkMode');
-    return savedDarkMode ? JSON.parse(savedDarkMode) : false;
-  });
+  const [darkMode, setDarkMode] = useState(false);
 
+  // Load theme from localStorage safely
+  useEffect(() => {
+    const savedDarkMode = localStorage.getItem("darkMode");
+    if (savedDarkMode !== null) {
+      setDarkMode(JSON.parse(savedDarkMode));
+    }
+  }, []);
+
+  // Apply theme & save to localStorage whenever darkMode changes
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
-    // Save dark mode preference to localStorage
-    localStorage.setItem('darkMode', JSON.stringify(darkMode));
+    localStorage.setItem("darkMode", JSON.stringify(darkMode));
   }, [darkMode]);
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
-
-  const value = {
-    darkMode,
-    setDarkMode,
-    toggleDarkMode,
-  };
+  const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
   return (
-    <ThemeContext.Provider value={value}>
+    <ThemeContext.Provider value={{ darkMode, setDarkMode, toggleDarkMode }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
+import { ThemeContext } from "../../../contexts/ThemeContext";
 
 const HtmlHeader = () => {
+  const { darkMode } = useContext(ThemeContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -95,7 +97,7 @@ const HtmlHeader = () => {
     <header
       onKeyDown={handleKeyDown}
       tabIndex="0"
-      className="bg-white text-[#1a5276] shadow-lg sticky top-0 z-50 focus:outline-none"
+      className={`shadow-lg sticky top-0 z-50 focus:outline-none ${darkMode ? 'bg-gray-800 text-gray-200' : 'bg-white text-[#1a5276]'}`}
     >
       <div className="w-full flex items-center justify-between px-5 py-4">
         {/* LOGO */}
@@ -104,7 +106,7 @@ const HtmlHeader = () => {
         </h1>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center space-x-6 font-medium text-gray-700">
+        <nav className={`hidden md:flex items-center space-x-6 font-medium ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
           <a href="#home" className="hover:text-[#1a5276] transition">
             Home
           </a>
@@ -119,7 +121,7 @@ const HtmlHeader = () => {
             </button>
 
             {isDropdownOpen && (
-              <div className="absolute top-9 left-0 bg-white border border-gray-300 rounded-md shadow-lg w-56 py-2 z-50 max-h-80 overflow-y-auto">
+              <div className={`absolute top-9 left-0 rounded-md shadow-lg w-56 py-2 z-50 max-h-80 overflow-y-auto ${darkMode ? 'bg-gray-700 border border-gray-600' : 'bg-white border border-gray-300'}`}>
                 {topics.map((topic, index) => (
                   <a
                     key={index}
@@ -127,7 +129,7 @@ const HtmlHeader = () => {
                     className={`block px-4 py-2 text-sm transition ${
                       index === activeIndex
                         ? "bg-[#f5f7fa] text-[#1a5276]"
-                        : "text-gray-700 hover:bg-[#f5f7fa] hover:text-[#1a5276]"
+                        : darkMode ? "text-gray-300 hover:bg-gray-600 hover:text-[#1a5276]" : "text-gray-700 hover:bg-[#f5f7fa] hover:text-[#1a5276]"
                     }`}
                     onClick={() => setIsDropdownOpen(false)}
                   >
@@ -145,12 +147,12 @@ const HtmlHeader = () => {
           {/* SEARCH BAR */}
           <form
             onSubmit={handleSearch}
-            className="flex items-center bg-gray-100 px-3 py-1 rounded-full border border-gray-300"
+            className={`flex items-center px-3 py-1 rounded-full border ${darkMode ? 'bg-gray-700 border-gray-600' : 'bg-gray-100 border-gray-300'}`}
           >
             <input
               type="text"
               placeholder="Search topic..."
-              className="bg-transparent text-gray-700 outline-none px-2 w-40 placeholder:text-gray-500"
+              className={`bg-transparent outline-none px-2 w-40 ${darkMode ? 'text-gray-200 placeholder:text-gray-400' : 'text-gray-700 placeholder:text-gray-500'}`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -171,7 +173,7 @@ const HtmlHeader = () => {
 
       {/* MOBILE NAV MENU */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-300 text-center py-4 space-y-3">
+        <div className={`md:hidden border-t text-center py-4 space-y-3 ${darkMode ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-300'}`}>
           <a href="#home" className="block text-gray-700 hover:text-[#1a5276]">
             Home
           </a>
@@ -220,7 +222,7 @@ const HtmlHeader = () => {
             <input
               type="text"
               placeholder="Search topic..."
-              className="bg-gray-100 text-gray-700 border border-gray-300 rounded-full px-3 py-1 w-48 placeholder:text-gray-500 outline-none"
+              className={`rounded-full px-3 py-1 w-48 outline-none ${darkMode ? 'bg-gray-700 text-gray-200 border border-gray-600 placeholder:text-gray-400' : 'bg-gray-100 text-gray-700 border border-gray-300 placeholder:text-gray-500'}`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />

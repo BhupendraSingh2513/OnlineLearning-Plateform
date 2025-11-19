@@ -1,15 +1,18 @@
+import React, { useContext } from "react";
 import { Menu, X, Github, Linkedin, Globe } from "lucide-react";
+import { ThemeContext } from "../../../contexts/ThemeContext";
 
 const HtmlFooter = () => {
+  const { darkMode } = useContext(ThemeContext);
 
   return (
     <>
       {/* FOOTER */}
-      <footer className="bg-[#f5f7fa] text-[#1a5276] py-10 mt-16 border-t border-gray-300">
+      <footer className={`py-10 mt-16 border-t ${darkMode ? 'bg-gray-800 text-gray-200 border-gray-600' : 'bg-[#f5f7fa] text-[#1a5276] border-gray-300'}`}>
         <div className="w-full px-6 text-center">
           {/* Footer Top */}
           <div className="flex flex-col sm:flex-row justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold text-[#1a5276]">
+            <h2 className={`text-xl font-semibold ${darkMode ? 'text-gray-200' : 'text-[#1a5276]'}`}>
               HTML Documentation by <span className="text-[#ff4800]">Bhupendra Singh</span>
             </h2>
 
@@ -46,7 +49,7 @@ const HtmlFooter = () => {
           <div className="border-t border-gray-300 my-4"></div>
 
           {/* Copyright */}
-          <p className="text-sm text-gray-600">
+          <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
             © {new Date().getFullYear()} All Rights Reserved | Designed with 💛 by{" "}
             <span className="text-[#FFD700]">Bhupendra Singh</span>
           </p>
