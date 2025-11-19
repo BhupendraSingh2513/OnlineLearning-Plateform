@@ -58,13 +58,13 @@ export const Home = () => {
       students: 1800,
       instructor: "Dr. Michael Lee",
     },
-    {
-      title: "Full-Stack Development",
-      category: "Web Development",
-      rating: 4.7,
-      students: 3200,
-      instructor: "Alex Rodriguez",
-    },
+    // {
+    //   title: "Full-Stack Development",
+    //   category: "Web Development",
+    //   rating: 4.7,
+    //   students: 3200,
+    //   instructor: "Alex Rodriguez",
+    // },
     {
       title: "Data Science with Python",
       category: "Data Science",
@@ -72,13 +72,13 @@ export const Home = () => {
       students: 2100,
       instructor: "Emma Watson",
     },
-    {
-      title: "Cloud Architecture",
-      category: "DevOps",
-      rating: 4.6,
-      students: 1500,
-      instructor: "James Kim",
-    },
+    // {
+    //   title: "Cloud Architecture",
+    //   category: "DevOps",
+    //   rating: 4.6,
+    //   students: 1500,
+    //   instructor: "James Kim",
+    // },
     {
       title: "Mobile App Development",
       category: "Mobile",

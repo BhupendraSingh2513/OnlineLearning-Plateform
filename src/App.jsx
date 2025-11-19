@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from "./components/Layout";
 import Courses from "./views/pages/Courses";
 import { Home } from "./components/Home";
-import Dashboard from "./views/pages/Dashboard";
 import Assignments from './views/pages/Assignment';
 import Settings from './views/pages/Settings';
 import MockInterview from './views/pages/MockInterview';
@@ -30,7 +29,6 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
-            <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
             <Route path="/assignments" element={<ProtectedRoute><Assignments /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
