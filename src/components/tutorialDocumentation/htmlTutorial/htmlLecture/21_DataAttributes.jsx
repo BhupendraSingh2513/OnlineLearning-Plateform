@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const DataAttributes = () => {
+  const { darkMode } = useContext(ThemeContext);
   const [info, setInfo] = useState("Hover over the buttons below!");
 
   const handleShowData = (event) => {
@@ -9,60 +11,62 @@ const DataAttributes = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-4 sm:px-8">
-      <div className="w-full bg-white shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-4 sm:px-8 transition-all duration-300 
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none p-8 sm:p-10 border-t-4 transition-all duration-300 
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
         {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-[#1a5276] mb-8">
+        <h1
+          className={`text-4xl font-bold text-center mb-8 transition-all 
+        ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}
+        >
           🏷️ HTML — Data Attributes
         </h1>
 
         {/* Introduction */}
         <p className="text-lg mb-4">
           <strong className="text-blue-600">Data attributes</strong> allow you
-          to store extra information (custom data) directly inside an HTML
-          element. They are especially useful for adding metadata that
-          JavaScript can use later.
+          to store extra information directly inside an HTML element.
         </p>
 
         <p className="text-lg mb-6">
           These attributes start with <strong>data-</strong> followed by your
-          custom name, such as{" "}
-          <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">
-            data-user
-          </code>{" "}
-          or{" "}
-          <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">
-            data-id
-          </code>.
+          custom name.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Syntax Section */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Syntax of Data Attributes
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto 
+          ${darkMode ? "bg-gray-800 text-pink-300 border border-gray-700" : "bg-gray-100 text-[#d63384]"}`}
+        >
 {`<div data-key="value">Content</div>`}
         </pre>
 
         <p className="text-lg mb-6">
-          The attribute name always starts with{" "}
-          <strong>data-</strong>, followed by a custom name of your choice. You
-          can access this data in JavaScript using{" "}
-          <strong>dataset</strong> or{" "}
-          <strong>getAttribute()</strong>.
+          Access using <strong>dataset</strong> or <strong>getAttribute()</strong>.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
-        {/* Example: Basic Data Attributes */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Example 1 */}
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Example 1: Basic Use of Data Attributes
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto 
+        ${darkMode ? "bg-gray-800 text-pink-300 border border-gray-700" : "bg-gray-100 text-[#d63384]"}`}
+        >
 {`<button data-fruit="Apple">Apple</button>
 <button data-fruit="Banana">Banana</button>
 
@@ -76,15 +80,12 @@ const DataAttributes = () => {
 </script>`}
         </pre>
 
-        <p className="text-lg mb-6">
-          Here, each button has a <strong>data-fruit</strong> attribute. The
-          JavaScript code uses <strong>dataset.fruit</strong> to access the
-          value dynamically.
-        </p>
-
         {/* Live Demo */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8 text-center">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-4">
+        <div
+          className={`p-6 rounded-lg mb-8 text-center transition-all 
+        ${darkMode ? "bg-gray-800 border border-gray-600" : "bg-[#eef5ff] border-[#1a5276]"}`}
+        >
+          <h3 className={`text-xl font-semibold mb-4 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
             🍇 Live Example — Click a Button
           </h3>
 
@@ -112,17 +113,22 @@ const DataAttributes = () => {
             </button>
           </div>
 
-          <p className="text-lg font-medium text-[#1a5276]">{info}</p>
+          <p className={`text-lg font-medium ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}>
+            {info}
+          </p>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
-        {/* Example: JS Access */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Example 2 */}
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Example 2: Accessing Data Attributes in JavaScript
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto 
+        ${darkMode ? "bg-gray-800 text-pink-300 border border-gray-700" : "bg-gray-100 text-[#d63384]"}`}
+        >
 {`// HTML
 <div id="user" data-name="Bhupendra" data-role="Student"></div>
 
@@ -136,24 +142,17 @@ console.log(user.getAttribute("data-role"));
 `}
         </pre>
 
-        <p className="text-lg mb-6">
-          ✅ The <strong>dataset</strong> property returns an object containing
-          all custom data attributes. You can access each using dot notation.
-        </p>
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
-        <hr className="border-gray-300 my-8" />
-
-        {/* Example 3: Using in Dynamic Content */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-          🔹 Example 3: Using Data Attributes for Dynamic UI
+        {/* Example 3 */}
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
+          🔹 Example 3: Dynamic UI with Data Attributes
         </h2>
 
-        <p className="text-lg mb-4">
-          Data attributes are great for adding metadata to HTML elements that
-          JavaScript can later use to change content or behavior dynamically.
-        </p>
-
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto 
+        ${darkMode ? "bg-gray-800 text-pink-300 border border-gray-700" : "bg-gray-100 text-[#d63384]"}`}
+        >
 {`<li data-price="29.99" data-name="Headphones">Buy Now</li>
 
 <script>
@@ -163,72 +162,75 @@ console.log(user.getAttribute("data-role"));
 </script>`}
         </pre>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Comparison Table */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           📊 Comparison Table
         </h2>
 
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-8 
+        ${darkMode ? "border border-gray-700" : "border border-gray-300"}`}
+        >
+          <thead className={`${darkMode ? "bg-blue-600 text-white" : "bg-[#1a5276] text-white"}`}>
             <tr>
-              <th className="border border-gray-300 p-2">Feature</th>
-              <th className="border border-gray-300 p-2">Description</th>
-              <th className="border border-gray-300 p-2">Example</th>
+              <th className="border p-2">Feature</th>
+              <th className="border p-2">Description</th>
+              <th className="border p-2">Example</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
               <td className="border p-2">data-*</td>
-              <td className="border p-2">Stores custom data in HTML</td>
-              <td className="border p-2">&lt;div data-user="123"&gt;&lt;/div&gt;</td>
+              <td className="border p-2">Stores custom data</td>
+              <td className="border p-2">&lt;div data-user="123"&gt;</td>
             </tr>
+
             <tr>
               <td className="border p-2">dataset</td>
-              <td className="border p-2">Accesses all data-* attributes in JS</td>
+              <td className="border p-2">JS object for data-* attributes</td>
               <td className="border p-2">element.dataset.user</td>
             </tr>
+
             <tr>
               <td className="border p-2">getAttribute()</td>
-              <td className="border p-2">Reads specific attribute manually</td>
+              <td className="border p-2">Reads specific data attribute</td>
               <td className="border p-2">element.getAttribute("data-user")</td>
             </tr>
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Best Practices */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-          💡 Best Practices for Data Attributes
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
+          💡 Best Practices
         </h2>
+
         <ul className="list-disc list-inside text-lg ml-4 mb-6">
-          <li>✅ Use <strong>data-*</strong> for storing non-essential info.</li>
-          <li>✅ Use lowercase and hyphens (e.g., <code>data-user-id</code>).</li>
-          <li>✅ Don’t use them for styling (use classes instead).</li>
-          <li>✅ Avoid storing large data (keep values short).</li>
-          <li>✅ Useful for JS-driven interactivity and analytics.</li>
+          <li>Use data-* for small metadata.</li>
+          <li>Use lowercase + hyphens.</li>
+          <li>Don’t use for styling.</li>
+          <li>Great for dynamic JS UIs.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
-
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           📋 Summary
         </h2>
+
         <ul className="list-disc list-inside text-lg ml-4 mb-6">
-          <li>Data attributes store extra information within HTML tags.</li>
-          <li>Access them using <strong>dataset</strong> or <strong>getAttribute()</strong>.</li>
-          <li>They make JavaScript-driven UIs easier and cleaner.</li>
-          <li>Use for small, custom metadata — not for layout or styling.</li>
+          <li>Store custom data with data-* attributes.</li>
+          <li>Access them using dataset or getAttribute().</li>
+          <li>Useful for dynamic UI interactions.</li>
         </ul>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className={`text-center text-sm mt-10 ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh
-            <br />
+            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
             <strong className="text-blue-600">Upload Date:</strong> November 2025
           </p>
         </footer>

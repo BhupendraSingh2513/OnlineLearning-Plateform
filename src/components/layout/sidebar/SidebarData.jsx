@@ -1,14 +1,13 @@
 import {
   LayoutDashboard,
   BookOpen,
-  Settings,
-  FileText,
   Mic,
   Award,
   MessageSquare,
   Users,
   GraduationCap,
   HelpCircle,
+  BookAlert,
 } from "lucide-react";
 
 export const navItems = [
@@ -17,9 +16,10 @@ export const navItems = [
 
 export const learningItems = [
   { name: "Courses", icon: BookOpen, path: "/courses" },
-  { name: "Assignments", icon: FileText, path: "/assignments" },
-  { name: "Mock Interview", icon: Mic, path: "/mock-interview" },
+  { name: "Assignments",icon: BookOpen , path: "/assignments" },
   { name: "My Certificates", icon: Award, path: "/certificates" },
+  { name: "Mock Interview", icon: Mic, path: "/mock-interview" },
+
 ];
 
 export const communityItems = [

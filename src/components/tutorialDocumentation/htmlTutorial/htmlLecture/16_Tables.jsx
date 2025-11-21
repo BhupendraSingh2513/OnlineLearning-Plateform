@@ -1,38 +1,63 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const Tables = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-4 sm:px-8">
-      <div className="w-full bg-white shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-4 sm:px-8 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none p-8 sm:p-10 border-t-4 transition-all duration-300 ${
+          darkMode
+            ? "bg-gray-800 border-blue-400"
+            : "bg-white border-[#1a5276]"
+        }`}
+      >
         {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-[#1a5276] mb-8">
+        <h1
+          className={`text-4xl font-bold text-center mb-8 ${
+            darkMode ? "text-blue-300" : "text-[#1a5276]"
+          }`}
+        >
           📋 HTML — Tables
         </h1>
 
         {/* Introduction */}
         <p className="text-lg mb-4">
-          In HTML, the <strong className="text-blue-600">&lt;table&gt;</strong>{" "}
-          element is used to organize and display data in **rows and columns**.
-          Tables are perfect for presenting structured information like student
-          marks, price lists, or schedules.
+          In HTML, the <strong>&lt;table&gt;</strong> element is used to organize
+          and display data in <strong>rows and columns</strong>. Tables are great
+          for showing structured information like student marks, price lists, or
+          schedules.
         </p>
 
         <p className="text-lg mb-6">
-          Each table is made up of table rows (
-          <strong className="text-blue-600">&lt;tr&gt;</strong>), table headers (
-          <strong className="text-blue-600">&lt;th&gt;</strong>), and table
-          data cells (<strong className="text-blue-600">&lt;td&gt;</strong>).
+          A table contains rows (<strong>&lt;tr&gt;</strong>), header cells (
+          <strong>&lt;th&gt;</strong>), and data cells (
+          <strong>&lt;td&gt;</strong>).
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="my-8 border-gray-300 dark:border-gray-600" />
 
-        {/* Structure */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
+        {/* Basic Table Structure */}
+        <h2
+          className={`text-2xl font-semibold mb-4 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Basic Table Structure
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
-{`<table border="1">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border transition-all ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >{`<table border="1">
   <tr>
     <th>Subject</th>
     <th>Marks</th>
@@ -45,59 +70,98 @@ const Tables = () => {
     <td>Science</td>
     <td>88</td>
   </tr>
-</table>`}
-        </pre>
+</table>`}</pre>
 
         {/* Live Example */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8 flex justify-center">
-          <table className="border border-gray-400 border-collapse w-1/2 text-center">
-            <thead className="bg-[#1a5276] text-white">
+        <div
+          className={`p-6 rounded-lg mb-8 flex justify-center border transition-all ${
+            darkMode
+              ? "bg-gray-800 border-blue-400"
+              : "bg-[#eef5ff] border-[#1a5276]"
+          }`}
+        >
+          <table
+            className={`border border-collapse w-1/2 text-center ${
+              darkMode ? "border-gray-600" : "border-gray-400"
+            }`}
+          >
+            <thead
+              className={`${
+                darkMode ? "bg-blue-600" : "bg-[#1a5276]"
+              } text-white`}
+            >
               <tr>
-                <th className="border border-gray-400 p-2">Subject</th>
-                <th className="border border-gray-400 p-2">Marks</th>
+                <th className="border p-2">Subject</th>
+                <th className="border p-2">Marks</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="border border-gray-400 p-2">Math</td>
-                <td className="border border-gray-400 p-2">95</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-400 p-2">Science</td>
-                <td className="border border-gray-400 p-2">88</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-400 p-2">English</td>
-                <td className="border border-gray-400 p-2">90</td>
-              </tr>
+              {[
+                ["Math", 95],
+                ["Science", 88],
+                ["English", 90],
+              ].map(([sub, mark], i) => (
+                <tr key={i}>
+                  <td
+                    className={`border p-2 ${
+                      darkMode ? "border-gray-600" : "border-gray-400"
+                    }`}
+                  >
+                    {sub}
+                  </td>
+                  <td
+                    className={`border p-2 ${
+                      darkMode ? "border-gray-600" : "border-gray-400"
+                    }`}
+                  >
+                    {mark}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
         <p className="text-lg mb-6">
-          ✅ The <strong>&lt;th&gt;</strong> tag defines a header cell, and{" "}
-          <strong>&lt;td&gt;</strong> defines a regular data cell.
+          ✔ <strong>&lt;th&gt;</strong> creates a header cell, while{" "}
+          <strong>&lt;td&gt;</strong> creates a data cell.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="my-8 border-gray-300 dark:border-gray-600" />
 
         {/* Table Sections */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
+        <h2
+          className={`text-2xl font-semibold mb-4 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Table Sections: &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;
         </h2>
+
         <p className="text-lg mb-4">
-          HTML tables can be divided into 3 main sections for better structure
-          and accessibility:
+          Tables can be divided into 3 meaningful sections for readability and
+          accessibility:
         </p>
 
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>&lt;thead&gt;</strong> — Defines the header section.</li>
-          <li><strong>&lt;tbody&gt;</strong> — Contains the main data rows.</li>
-          <li><strong>&lt;tfoot&gt;</strong> — Contains footer or summary rows.</li>
+          <li>
+            <strong>&lt;thead&gt;</strong> — Table header section.
+          </li>
+          <li>
+            <strong>&lt;tbody&gt;</strong> — Main content rows.
+          </li>
+          <li>
+            <strong>&lt;tfoot&gt;</strong> — Footer or summary rows.
+          </li>
         </ul>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
-{`<table border="1">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >{`<table border="1">
   <thead>
     <tr><th>Item</th><th>Price</th></tr>
   </thead>
@@ -108,90 +172,120 @@ const Tables = () => {
   <tfoot>
     <tr><td>Total</td><td>$3</td></tr>
   </tfoot>
-</table>`}
-        </pre>
+</table>`}</pre>
 
-        {/* Table with Footer Example */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8 flex justify-center">
-          <table className="border border-gray-400 border-collapse w-1/2 text-center">
-            <thead className="bg-[#1a5276] text-white">
+        {/* Live Example */}
+        <div
+          className={`p-6 rounded-lg mb-8 flex justify-center border ${
+            darkMode
+              ? "bg-gray-800 border-blue-400"
+              : "bg-[#eef5ff] border-[#1a5276]"
+          }`}
+        >
+          <table
+            className={`border border-collapse w-1/2 text-center ${
+              darkMode ? "border-gray-600" : "border-gray-400"
+            }`}
+          >
+            <thead
+              className={`${
+                darkMode ? "bg-blue-600" : "bg-[#1a5276]"
+              } text-white`}
+            >
               <tr>
-                <th className="border border-gray-400 p-2">Item</th>
-                <th className="border border-gray-400 p-2">Price</th>
+                <th className="border p-2">Item</th>
+                <th className="border p-2">Price</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="border border-gray-400 p-2">Notebook</td>
-                <td className="border border-gray-400 p-2">$2</td>
+                <td className="border p-2">Notebook</td>
+                <td className="border p-2">$2</td>
               </tr>
               <tr>
-                <td className="border border-gray-400 p-2">Pencil</td>
-                <td className="border border-gray-400 p-2">$1</td>
+                <td className="border p-2">Pencil</td>
+                <td className="border p-2">$1</td>
               </tr>
             </tbody>
-            <tfoot className="bg-gray-200 font-semibold">
+            <tfoot
+              className={`font-semibold ${
+                darkMode ? "bg-gray-700" : "bg-gray-200"
+              }`}
+            >
               <tr>
-                <td className="border border-gray-400 p-2">Total</td>
-                <td className="border border-gray-400 p-2">$3</td>
+                <td className="border p-2">Total</td>
+                <td className="border p-2">$3</td>
               </tr>
             </tfoot>
           </table>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="my-8 border-gray-300 dark:border-gray-600" />
 
-        {/* Table Attributes */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
+        {/* Attributes Table */}
+        <h2
+          className={`text-2xl font-semibold mb-4 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Common Table Attributes
         </h2>
 
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-8 border ${
+            darkMode ? "border-gray-600" : "border-gray-300"
+          }`}
+        >
+          <thead
+            className={`text-white ${
+              darkMode ? "bg-blue-600" : "bg-[#1a5276]"
+            }`}
+          >
             <tr>
-              <th className="border border-gray-300 p-2">Attribute</th>
-              <th className="border border-gray-300 p-2">Description</th>
-              <th className="border border-gray-300 p-2">Example</th>
+              <th className="border p-2">Attribute</th>
+              <th className="border p-2">Description</th>
+              <th className="border p-2">Example</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className="border p-2">border</td>
-              <td className="border p-2">Adds a border to the table</td>
-              <td className="border p-2">&lt;table border="1"&gt;</td>
-            </tr>
-            <tr>
-              <td className="border p-2">cellpadding</td>
-              <td className="border p-2">Adds space inside cells</td>
-              <td className="border p-2">&lt;table cellpadding="5"&gt;</td>
-            </tr>
-            <tr>
-              <td className="border p-2">cellspacing</td>
-              <td className="border p-2">Adds space between cells</td>
-              <td className="border p-2">&lt;table cellspacing="5"&gt;</td>
-            </tr>
-            <tr>
-              <td className="border p-2">width</td>
-              <td className="border p-2">Sets table width</td>
-              <td className="border p-2">&lt;table width="80%"&gt;</td>
-            </tr>
+            {[
+              ["border", "Adds border to table", `<table border="1">`],
+              ["cellpadding", "Space inside cells", `<table cellpadding="5">`],
+              ["cellspacing", "Space between cells", `<table cellspacing="5">`],
+              ["width", "Table width", `<table width="80%">`],
+            ].map(([attr, desc, ex], i) => (
+              <tr key={i}>
+                <td className="border p-2">{attr}</td>
+                <td className="border p-2">{desc}</td>
+                <td className="border p-2">{ex}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="my-8 border-gray-300 dark:border-gray-600" />
 
         {/* Rowspan and Colspan */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
+        <h2
+          className={`text-2xl font-semibold mb-4 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Merging Cells — Rowspan & Colspan
         </h2>
 
         <p className="text-lg mb-4">
-          The attributes <strong>rowspan</strong> and{" "}
-          <strong>colspan</strong> merge table cells vertically or horizontally.
+          <strong>rowspan</strong> merges cells vertically, while{" "}
+          <strong>colspan</strong> merges them horizontally.
         </p>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
-{`<table border="1">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >{`<table border="1">
   <tr>
     <th rowspan="2">Name</th>
     <th colspan="2">Marks</th>
@@ -205,68 +299,85 @@ const Tables = () => {
     <td>90</td>
     <td>85</td>
   </tr>
-</table>`}
-        </pre>
+</table>`}</pre>
 
-        {/* Live Example with Rowspan/Colspan */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8 flex justify-center">
-          <table className="border border-gray-400 border-collapse text-center">
-            <thead className="bg-[#1a5276] text-white">
+        {/* Live Example */}
+        <div
+          className={`p-6 rounded-lg mb-8 flex justify-center border ${
+            darkMode
+              ? "bg-gray-800 border-blue-400"
+              : "bg-[#eef5ff] border-[#1a5276]"
+          }`}
+        >
+          <table
+            className={`border border-collapse text-center ${
+              darkMode ? "border-gray-600" : "border-gray-400"
+            }`}
+          >
+            <thead
+              className={`text-white ${
+                darkMode ? "bg-blue-600" : "bg-[#1a5276]"
+              }`}
+            >
               <tr>
-                <th className="border border-gray-400 p-2" rowSpan="2">
+                <th rowSpan="2" className="border p-2">
                   Name
                 </th>
-                <th className="border border-gray-400 p-2" colSpan="2">
+                <th colSpan="2" className="border p-2">
                   Marks
                 </th>
               </tr>
               <tr>
-                <th className="border border-gray-400 p-2">Math</th>
-                <th className="border border-gray-400 p-2">Science</th>
+                <th className="border p-2">Math</th>
+                <th className="border p-2">Science</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="border border-gray-400 p-2">Riya</td>
-                <td className="border border-gray-400 p-2">90</td>
-                <td className="border border-gray-400 p-2">85</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-400 p-2">Aarav</td>
-                <td className="border border-gray-400 p-2">95</td>
-                <td className="border border-gray-400 p-2">89</td>
-              </tr>
+              {[
+                ["Riya", 90, 85],
+                ["Aarav", 95, 89],
+              ].map(([name, m, s], i) => (
+                <tr key={i}>
+                  <td className="border p-2">{name}</td>
+                  <td className="border p-2">{m}</td>
+                  <td className="border p-2">{s}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="my-8 border-gray-300 dark:border-gray-600" />
 
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">📋 Summary</h2>
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
+          📋 Summary
+        </h2>
+
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
+          <li>Tables display structured data in rows and columns.</li>
           <li>
-            Tables organize data into rows (<strong>&lt;tr&gt;</strong>) and
-            columns (<strong>&lt;td&gt;</strong> / <strong>&lt;th&gt;</strong>).
+            Use <strong>thead</strong>, <strong>tbody</strong>, and{" "}
+            <strong>tfoot</strong> to improve structure.
           </li>
           <li>
-            Use <strong>&lt;thead&gt;</strong>, <strong>&lt;tbody&gt;</strong>,
-            and <strong>&lt;tfoot&gt;</strong> for structure.
-          </li>
-          <li>
-            Use <strong>rowspan</strong> and <strong>colspan</strong> to merge
+            Use <strong>rowspan</strong> & <strong>colspan</strong> for merging
             cells.
           </li>
-          <li>
-            Avoid using tables for layout — use them only for **tabular data**.
-          </li>
+          <li>Avoid using tables for page layout — use CSS instead.</li>
         </ul>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className="text-center text-sm mt-10">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> November 2025
+            <strong className="text-blue-500">Author:</strong> Bhupendra Singh
+            <br />
+            <strong className="text-blue-500">Upload Date:</strong> November
+            2025
           </p>
         </footer>
       </div>

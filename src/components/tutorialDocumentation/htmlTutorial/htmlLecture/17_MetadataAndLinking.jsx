@@ -1,35 +1,66 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const MetadataAndLinking = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-4 sm:px-8">
-      <div className="w-full bg-white shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-4 sm:px-8 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none p-8 sm:p-10 border-t-4 transition-all duration-300 ${
+          darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"
+        }`}
+      >
         {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-[#1a5276] mb-8">
+        <h1
+          className={`text-4xl font-bold text-center mb-8 ${
+            darkMode ? "text-blue-300" : "text-[#1a5276]"
+          }`}
+        >
           🌐 HTML — Metadata & Linking
         </h1>
 
         {/* Intro */}
         <p className="text-lg mb-4">
-          Every HTML document includes a <strong className="text-blue-600">&lt;head&gt;</strong> section that contains **metadata** — information *about the page*, not shown directly on it.
+          Every HTML document includes a{" "}
+          <strong className={` ${darkMode ? "text-blue-300" : "text-blue-600"}`}>
+            &lt;head&gt;
+          </strong>{" "}
+          section that contains <strong>metadata</strong> — information about the
+          page (not shown directly).
         </p>
         <p className="text-lg mb-6">
-          Metadata improves **SEO (Search Engine Optimization)**, helps with **page responsiveness**, and allows browsers to understand the webpage content.
+          Metadata improves <strong>SEO</strong>, helps with{" "}
+          <strong>responsiveness</strong>, and lets browsers understand the page.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* What is Metadata */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 What is Metadata?
         </h2>
         <p className="text-lg mb-4">
-          <strong>Metadata</strong> gives additional information about the web page, such as the title, author, character encoding, and description.
-          It is placed inside the <strong>&lt;head&gt;</strong> tag of an HTML document.
+          <strong>Metadata</strong> provides extra information about the page,
+          like title, author, charset and description. It lives inside the{" "}
+          <strong>&lt;head&gt;</strong>.
         </p>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
-{`<html>
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border transition-all ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >{`<html>
   <head>
     <meta charset="UTF-8">
     <meta name="description" content="A beginner-friendly HTML tutorial.">
@@ -41,26 +72,43 @@ const MetadataAndLinking = () => {
   <body>
     <h1>Welcome to HTML!</h1>
   </body>
-</html>`}
-        </pre>
+</html>`}</pre>
 
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>charset</strong> — defines character encoding (usually UTF-8).</li>
-          <li><strong>description</strong> — summary of your webpage (used by search engines).</li>
-          <li><strong>keywords</strong> — helps search engines index your page (less used today).</li>
-          <li><strong>author</strong> — specifies the page’s creator.</li>
-          <li><strong>viewport</strong> — makes your page responsive on mobile devices.</li>
+          <li>
+            <strong>charset</strong> — character encoding (usually UTF-8).
+          </li>
+          <li>
+            <strong>description</strong> — page summary (used by search engines).
+          </li>
+          <li>
+            <strong>keywords</strong> — indexing hints (less important nowadays).
+          </li>
+          <li>
+            <strong>author</strong> — page creator.
+          </li>
+          <li>
+            <strong>viewport</strong> — make the page responsive on mobile.
+          </li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Meta Tag Table */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
+        <h2
+          className={`text-2xl font-semibold mb-4 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Common Meta Tags
         </h2>
 
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse border text-center text-sm sm:text-base mb-8 ${
+            darkMode ? "border-gray-600 bg-gray-800 text-white" : "border-gray-300 bg-white"
+          }`}
+        >
+          <thead className={`${darkMode ? "bg-blue-600" : "bg-[#1a5276]"} text-white`}>
             <tr>
               <th className="border border-gray-300 p-2">Meta Attribute</th>
               <th className="border border-gray-300 p-2">Purpose</th>
@@ -76,12 +124,16 @@ const MetadataAndLinking = () => {
             <tr>
               <td className="border p-2">name="description"</td>
               <td className="border p-2">Describes the page for search results</td>
-              <td className="border p-2">&lt;meta name="description" content="Learn HTML basics"&gt;</td>
+              <td className="border p-2">
+                &lt;meta name="description" content="Learn HTML basics"&gt;
+              </td>
             </tr>
             <tr>
               <td className="border p-2">name="viewport"</td>
               <td className="border p-2">Controls page scaling on devices</td>
-              <td className="border p-2">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</td>
+              <td className="border p-2">
+                &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+              </td>
             </tr>
             <tr>
               <td className="border p-2">name="author"</td>
@@ -91,35 +143,48 @@ const MetadataAndLinking = () => {
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Linking Section */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Linking in HTML
         </h2>
 
         <p className="text-lg mb-4">
-          Linking is how you **connect documents or resources** in HTML.
-          There are two main types:
+          Linking connects documents and external resources. Two main types:
         </p>
 
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>Anchor Links (&lt;a&gt;):</strong> Used to navigate between web pages.</li>
-          <li><strong>Link Element (&lt;link&gt;):</strong> Used to connect external files like CSS, icons, or fonts.</li>
+          <li>
+            <strong>Anchor Links (&lt;a&gt;)</strong> — navigate between pages.
+          </li>
+          <li>
+            <strong>Link Element (&lt;link&gt;)</strong> — attach CSS, icons, fonts.
+          </li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Anchor Links */}
-        <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">
+        <h3 className={`text-xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔸 Anchor Tag — &lt;a&gt;
         </h3>
 
         <p className="text-lg mb-4">
-          The <strong>&lt;a&gt;</strong> (anchor) tag creates **hyperlinks** to navigate within or outside a website.
+          The <strong>&lt;a&gt;</strong> tag creates hyperlinks to other pages or sections.
         </p>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >
 {`<!-- External link -->
 <a href="https://www.google.com" target="_blank">Visit Google</a>
 
@@ -131,38 +196,50 @@ const MetadataAndLinking = () => {
         </pre>
 
         {/* Example */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg text-center mb-8">
+        <div
+          className={`p-6 rounded-lg mb-8 text-center border transition-all ${
+            darkMode ? "bg-gray-800 border-blue-400" : "bg-[#eef5ff] border-[#1a5276]"
+          }`}
+        >
           <p className="mb-3 font-semibold">Example Links:</p>
           <a
             href="https://www.google.com"
             target="_blank"
-            className="text-blue-600 underline mx-2 hover:text-blue-800"
+            rel="noopener noreferrer"
+            className={`${darkMode ? "text-blue-300" : "text-blue-600"} underline mx-2 hover:opacity-90`}
           >
             Visit Google 🌍
           </a>
-          <a href="#demo" className="text-blue-600 underline mx-2 hover:text-blue-800">
+          <a
+            href="#demo"
+            className={`${darkMode ? "text-blue-300" : "text-blue-600"} underline mx-2 hover:opacity-90`}
+          >
             Jump to Demo Section ⬇️
           </a>
         </div>
 
         <p className="text-lg mb-6">
-          ✅ The <strong>target="_blank"</strong> attribute opens links in a new tab.  
-          Internal links (like “about.html”) keep navigation inside the same website.
+          ✅ <strong>target="_blank"</strong> opens links in a new tab. Internal links keep navigation within the site.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Link Element */}
-        <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">
+        <h3 className={`text-xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔸 &lt;link&gt; Tag — Connecting External Resources
         </h3>
 
         <p className="text-lg mb-4">
-          The <strong>&lt;link&gt;</strong> element connects external files like CSS stylesheets or favicons to your webpage.
-          It must be placed **inside the &lt;head&gt;** tag.
+          The <strong>&lt;link&gt;</strong> element connects external files (CSS, favicons, fonts) and belongs inside <strong>&lt;head&gt;</strong>.
         </p>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >
 {`<!-- Link external CSS file -->
 <link rel="stylesheet" href="style.css">
 
@@ -174,21 +251,27 @@ const MetadataAndLinking = () => {
         </pre>
 
         <p className="text-lg mb-6">
-          ✅ Use <strong>rel</strong> (relationship) to describe what the linked file is — like “stylesheet”, “icon”, or “alternate”.
+          ✅ Use <strong>rel</strong> to describe the linked resource — e.g., "stylesheet", "icon", "alternate".
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* SEO and Viewport */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 SEO and Responsive Design Tags
         </h2>
 
         <p className="text-lg mb-4">
-          Meta tags are essential for making your website mobile-friendly and SEO-optimized.
+          Meta tags are essential for mobile-friendliness and SEO.
         </p>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border ${
+            darkMode
+              ? "bg-gray-800 border-gray-700 text-pink-300"
+              : "bg-gray-100 border-gray-300 text-[#d63384]"
+          }`}
+        >
 {`<!-- Responsive web design -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -198,30 +281,32 @@ const MetadataAndLinking = () => {
         </pre>
 
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>viewport</strong> ensures mobile scaling and responsiveness.</li>
-          <li><strong>description</strong> appears in search engine results.</li>
-          <li><strong>keywords</strong> help with SEO indexing.</li>
+          <li><strong>viewport</strong> — mobile scaling & responsiveness.</li>
+          <li><strong>description</strong> — shown in search results.</li>
+          <li><strong>keywords</strong> — help search indexing.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           📋 Summary
         </h2>
+
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li>The <strong>&lt;head&gt;</strong> section stores metadata for browsers and search engines.</li>
+          <li>The <strong>&lt;head&gt;</strong> stores metadata for browsers & search engines.</li>
           <li>Meta tags define encoding, description, author, and responsiveness.</li>
           <li>The <strong>&lt;link&gt;</strong> tag connects external styles and resources.</li>
           <li>The <strong>&lt;a&gt;</strong> tag creates clickable hyperlinks.</li>
-          <li>Metadata improves SEO and user experience across devices.</li>
+          <li>Metadata improves SEO and cross-device UX.</li>
         </ul>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className={`text-center text-sm mt-10 ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> November 2025
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>Author:</strong> Bhupendra Singh
+            <br />
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>Upload Date:</strong> November 2025
           </p>
         </footer>
       </div>

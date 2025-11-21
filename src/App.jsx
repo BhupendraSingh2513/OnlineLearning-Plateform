@@ -17,9 +17,13 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { JavaScript } from './components/tutorialDocumentation/javaScriptTutorial/JavaScript';
 import { HTML } from './components/tutorialDocumentation/htmlTutorial/Html';
 import { CSS } from './components/tutorialDocumentation/cssTutorial/CSS';
-import ReactHeader from './components/tutorialDocumentation/reactTutorial/ReactHeader';
 import ReactDocumentation from './components/tutorialDocumentation/reactTutorial/React';
-
+import HTMLAssignment from './components/assignments/HTMLAssignment';
+import CSSAssignment from './components/assignments/CSSAssignment';
+import JavaScriptAssignment from './components/assignments/JavaScriptAssignment';
+import ReactAssignment from './components/assignments/ReactAssignment';
+import NodeAssignment from './components/assignments/NodeAssignment';
+import ExpressAssignment from './components/assignments/ExpressAssignment';
 
 function App() {
   return (
@@ -31,6 +35,12 @@ function App() {
             <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
             <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
             <Route path="/assignments" element={<ProtectedRoute><Assignments /></ProtectedRoute>} />
+            <Route path="/assignments/html" element={<ProtectedRoute><HTMLAssignment /></ProtectedRoute>} />
+            <Route path="/assignments/css" element={<ProtectedRoute><CSSAssignment /></ProtectedRoute>} />
+            <Route path="/assignments/javascript" element={<ProtectedRoute><JavaScriptAssignment /></ProtectedRoute>} />
+            <Route path="/assignments/react" element={<ProtectedRoute><ReactAssignment /></ProtectedRoute>} />
+            <Route path="/assignments/node" element={<ProtectedRoute><NodeAssignment /></ProtectedRoute>} />
+            <Route path="/assignments/express" element={<ProtectedRoute><ExpressAssignment /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
             <Route path="/mock-interview" element={<ProtectedRoute><MockInterview /></ProtectedRoute>} />
             <Route path="/certificates" element={<ProtectedRoute><Certificates /></ProtectedRoute>} />
@@ -44,7 +54,7 @@ function App() {
             <Route path="/html" element={<ProtectedRoute><HTML/></ProtectedRoute>} />
             <Route path="/css" element={<ProtectedRoute><CSS/></ProtectedRoute>} />
             <Route path="/react" element={<ProtectedRoute><ReactDocumentation/></ProtectedRoute>} />
-            <Route path="/code" element={<ReactHeader/>} />
+            {/* <Route path="/code" element={<ExpressAssignment/>} /> */}
           </Routes>
         </Layout>
       </Router>

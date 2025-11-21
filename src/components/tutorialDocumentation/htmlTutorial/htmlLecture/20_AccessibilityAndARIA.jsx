@@ -1,153 +1,167 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const AccessibilityAndARIA = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-4 sm:px-8">
-      <div className="w-full bg-white shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-4 sm:px-8 transition-all duration-300 
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none p-8 sm:p-10 border-t-4 transition-all duration-300 
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
         {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-[#1a5276] mb-8">
+        <h1
+          className={`text-4xl font-bold text-center mb-8 transition-all 
+          ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}
+        >
           ♿ HTML — Accessibility & ARIA
         </h1>
 
         {/* Introduction */}
         <p className="text-lg mb-4">
           <strong className="text-blue-600">Accessibility</strong> in web
-          development ensures that websites and web applications are usable by
-          everyone — including people with visual, auditory, motor, or cognitive
-          disabilities.
+          development ensures that websites are usable by everyone — including
+          people with disabilities.
         </p>
 
         <p className="text-lg mb-6">
-          <strong className="text-blue-600">ARIA (Accessible Rich Internet Applications)</strong>
-          is a set of HTML attributes that add extra semantic information to
-          elements, especially when standard HTML elements are not enough.
+          <strong className="text-blue-600">ARIA</strong> adds extra semantic
+          information to elements, especially when native HTML is not enough.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
         {/* Why Accessibility */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3 
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
           🌍 Why Accessibility Matters
         </h2>
 
         <ul className="list-disc list-inside text-lg ml-4 mb-6">
-          <li>✅ Ensures equal access for users with disabilities.</li>
-          <li>✅ Improves user experience for everyone.</li>
-          <li>✅ Makes websites compatible with assistive technologies (like screen readers).</li>
-          <li>✅ Enhances SEO and usability.</li>
-          <li>✅ Required by global standards (WCAG & ADA).</li>
+          <li>Ensures equal access for all users.</li>
+          <li>Improves user experience.</li>
+          <li>Supports assistive technologies.</li>
+          <li>Enhances SEO.</li>
+          <li>Required by WCAG / ADA.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
         {/* What is ARIA */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3 
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
           🔹 What is ARIA?
         </h2>
+
         <p className="text-lg mb-4">
           ARIA stands for{" "}
-          <strong className="text-blue-600">
-            Accessible Rich Internet Applications
-          </strong>. It provides extra attributes to make dynamic or custom UI
-          elements accessible when native HTML semantics are missing.
+          <strong className="text-blue-600">Accessible Rich Internet Applications</strong>.
         </p>
 
         <p className="text-lg mb-6">
-          ARIA helps assistive technologies (like screen readers) understand
-          the <strong>role</strong>, <strong>state</strong>, and{" "}
-          <strong>properties</strong> of elements.
+          ARIA helps assistive technologies understand an element’s{" "}
+          <strong>role</strong>, <strong>state</strong>, and{" "}
+          <strong>properties</strong>.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
         {/* Common ARIA Attributes */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
           🧩 Common ARIA Attributes
         </h2>
 
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-8 
+          ${darkMode ? "border border-gray-700" : "border border-gray-300"}`}
+        >
+          <thead className={`${darkMode ? "bg-blue-600 text-white" : "bg-[#1a5276] text-white"}`}>
             <tr>
-              <th className="border border-gray-300 p-2">Attribute</th>
-              <th className="border border-gray-300 p-2">Description</th>
-              <th className="border border-gray-300 p-2">Example</th>
+              <th className="border p-2">Attribute</th>
+              <th className="border p-2">Description</th>
+              <th className="border p-2">Example</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
               <td className="border p-2">aria-label</td>
-              <td className="border p-2">
-                Provides a custom label when no visible text exists.
-              </td>
-              <td className="border p-2">
-                &lt;button aria-label="Close"&gt;❌&lt;/button&gt;
-              </td>
+              <td className="border p-2">Provides custom label text</td>
+              <td className="border p-2">&lt;button aria-label="Close"&gt;</td>
             </tr>
+
             <tr>
               <td className="border p-2">aria-hidden</td>
-              <td className="border p-2">
-                Hides element from assistive technology.
-              </td>
-              <td className="border p-2">
-                &lt;span aria-hidden="true"&gt;★&lt;/span&gt;
-              </td>
+              <td className="border p-2">Hides element from screen readers</td>
+              <td className="border p-2">&lt;span aria-hidden="true"&gt;★&lt;/span&gt;</td>
             </tr>
+
             <tr>
               <td className="border p-2">aria-live</td>
-              <td className="border p-2">
-                Announces updates to dynamic content (like chat or alerts).
-              </td>
-              <td className="border p-2">
-                &lt;div aria-live="polite"&gt;New message received&lt;/div&gt;
-              </td>
+              <td className="border p-2">Announces dynamic updates</td>
+              <td className="border p-2">&lt;div aria-live="polite"&gt;</td>
             </tr>
+
             <tr>
               <td className="border p-2">role</td>
-              <td className="border p-2">
-                Defines the role of a custom element (like button, alert, menu).
-              </td>
-              <td className="border p-2">
-                &lt;div role="alert"&gt;Form Submitted!&lt;/div&gt;
-              </td>
+              <td className="border p-2">Defines custom element behavior</td>
+              <td className="border p-2">&lt;div role="alert"&gt;</td>
             </tr>
+
             <tr>
               <td className="border p-2">aria-expanded</td>
-              <td className="border p-2">
-                Indicates whether content (like dropdown) is expanded or
-                collapsed.
-              </td>
-              <td className="border p-2">
-                &lt;button aria-expanded="false"&gt;Menu&lt;/button&gt;
-              </td>
+              <td className="border p-2">Shows expanded/collapsed status</td>
+              <td className="border p-2">&lt;button aria-expanded="false"&gt;</td>
             </tr>
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
-        {/* Examples */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-          💬 Example: Accessible Button and Alert
+        {/* Example */}
+        <h2
+          className={`text-2xl font-semibold mb-3
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
+          💬 Example: Accessible Button & Alert
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto 
+          ${darkMode ? "bg-gray-800 text-pink-300 border border-gray-700" : "bg-gray-100 text-[#d63384]"}`}
+        >
 {`<!-- Button with custom label -->
 <button aria-label="Open Navigation Menu">☰</button>
 
 <!-- Hidden decorative icon -->
 <span aria-hidden="true">★</span>
 
-<!-- Live region for dynamic updates -->
+<!-- Live region -->
 <div aria-live="polite" role="status">
   Form submitted successfully!
 </div>`}
         </pre>
 
         {/* Live Demo */}
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8 text-center space-y-3">
+        <div
+          className={`p-6 rounded-lg mb-8 text-center space-y-3 transition-all
+          ${darkMode ? "bg-gray-800 border border-gray-600" : "bg-[#eef5ff] border-[#1a5276]"}`}
+        >
           <button
             aria-label="Open Navigation Menu"
-            className="bg-[#1a5276] text-white px-6 py-2 rounded-md font-semibold hover:bg-[#154360] transition-colors"
+            className={`px-6 py-2 rounded-md font-semibold transition-colors 
+            ${darkMode ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1a5276] text-white hover:bg-[#154360]"}`}
           >
             ☰ Menu
           </button>
@@ -159,101 +173,99 @@ const AccessibilityAndARIA = () => {
           <div
             aria-live="polite"
             role="status"
-            className="bg-green-100 text-green-800 p-3 rounded-md mt-4"
+            className={`p-3 rounded-md mt-4
+            ${darkMode ? "bg-green-900 text-green-300" : "bg-green-100 text-green-800"}`}
           >
             ✅ Form submitted successfully!
           </div>
         </div>
 
-        <p className="text-lg mb-6">
-          In this example:
-          <br />• The <strong>button</strong> is labeled for screen readers using{" "}
-          <code>aria-label</code>.<br />• The <strong>star icon</strong> is
-          hidden from assistive technology.<br />• The{" "}
-          <strong>live region</strong> announces updates dynamically.
-        </p>
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
-        <hr className="border-gray-300 my-8" />
-
-        {/* Roles Section */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Roles */}
+        <h2
+          className={`text-2xl font-semibold mb-3 
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
           🧱 ARIA Roles
         </h2>
 
-        <p className="text-lg mb-4">
-          Roles define what a custom element represents to assistive technology.
-          For example:
-        </p>
-
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-8 
+          ${darkMode ? "border border-gray-700" : "border border-gray-300"}`}
+        >
+          <thead className={`${darkMode ? "bg-blue-600 text-white" : "bg-[#1a5276] text-white"}`}>
             <tr>
-              <th className="border border-gray-300 p-2">Role</th>
-              <th className="border border-gray-300 p-2">Purpose</th>
+              <th className="border p-2">Role</th>
+              <th className="border p-2">Purpose</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
               <td className="border p-2">button</td>
-              <td className="border p-2">Clickable element (acts like a button)</td>
+              <td className="border p-2">Clickable element</td>
             </tr>
+
             <tr>
               <td className="border p-2">alert</td>
-              <td className="border p-2">Displays important, time-sensitive message</td>
+              <td className="border p-2">Important message</td>
             </tr>
+
             <tr>
               <td className="border p-2">dialog</td>
-              <td className="border p-2">Defines a modal or popup window</td>
+              <td className="border p-2">Modal window</td>
             </tr>
+
             <tr>
               <td className="border p-2">navigation</td>
-              <td className="border p-2">Marks a set of navigation links</td>
+              <td className="border p-2">Navigation links</td>
             </tr>
+
             <tr>
               <td className="border p-2">progressbar</td>
-              <td className="border p-2">Represents progress of a task</td>
+              <td className="border p-2">Task progress indicator</td>
             </tr>
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`} />
 
         {/* Best Practices */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-          💡 Best Practices for Accessibility & ARIA
+        <h2
+          className={`text-2xl font-semibold mb-3
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
+          💡 Best Practices
         </h2>
 
         <ul className="list-disc list-inside text-lg ml-4 mb-6">
-          <li>✅ Prefer native HTML elements (like &lt;button&gt; or &lt;nav&gt;) before using ARIA.</li>
-          <li>✅ Use <strong>aria-label</strong> for non-text controls.</li>
-          <li>✅ Hide decorative elements with <strong>aria-hidden="true"</strong>.</li>
-          <li>✅ Use <strong>role</strong> to define custom components.</li>
-          <li>✅ Always test with screen readers and keyboard navigation.</li>
+          <li>Prefer native elements first.</li>
+          <li>Use aria-label for non-text controls.</li>
+          <li>Hide decorative elements with aria-hidden.</li>
+          <li>Use role for custom components.</li>
+          <li>Always test with screen readers.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
-
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">📋 Summary</h2>
+        <h2
+          className={`text-2xl font-semibold mb-3
+          ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}
+        >
+          📋 Summary
+        </h2>
 
         <ul className="list-disc list-inside text-lg ml-4 mb-6">
-          <li>
-            Accessibility ensures websites are usable by everyone.
-          </li>
-          <li>
-            ARIA adds meaning and accessibility to dynamic or custom UI elements.
-          </li>
-          <li>
-            Use ARIA attributes like <strong>aria-label</strong>, <strong>aria-live</strong>,
-            <strong>aria-hidden</strong>, and <strong>role</strong> carefully.
-          </li>
-          <li>
-            Test your website’s accessibility regularly with screen readers.
-          </li>
+          <li>Accessibility ensures usability for everyone.</li>
+          <li>Use ARIA attributes to improve assistive tech support.</li>
+          <li>Roles define custom UI semantics.</li>
         </ul>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer
+          className={`text-center text-sm mt-10 
+          ${darkMode ? "text-gray-400" : "text-gray-600"}`}
+        >
           <p>
             <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
             <strong className="text-blue-600">Upload Date:</strong> November 2025

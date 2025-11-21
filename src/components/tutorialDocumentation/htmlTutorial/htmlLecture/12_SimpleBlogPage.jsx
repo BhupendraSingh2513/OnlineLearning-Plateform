@@ -1,48 +1,77 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const Project2SimpleBlog = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-4 sm:px-8">
-      <div className="w-full bg-white shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-4 sm:px-8 transition-all duration-300 ${
+        darkMode ? "bg-[#0d1117] text-gray-200" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none p-8 sm:p-10 border-t-4 border-[#1a5276] transition-all duration-300 ${
+          darkMode ? "bg-[#161b22] text-gray-200" : "bg-white text-[#222]"
+        }`}
+      >
         {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-[#1a5276] mb-8">
+        <h1
+          className={`text-4xl font-bold text-center mb-8 ${
+            darkMode ? "text-blue-400" : "text-[#1a5276]"
+          }`}
+        >
           📝 Project — Simple Blog Page (HTML)
         </h1>
 
         {/* Introduction */}
         <p className="text-lg mb-4">
-          In this project, we’ll create a **simple blog page** using only
-          <strong className="text-blue-600"> HTML5</strong> semantic tags. This
-          page will include a header, navigation bar, blog posts, and a footer.
+          In this project, we’ll create a{" "}
+          <strong className="text-blue-600 dark:text-blue-400">simple blog page</strong>{" "}
+          using only HTML5 semantic tags.
         </p>
 
         <p className="text-lg mb-6">
-          This project helps you understand page structure, semantic tags, and
-          layout organization — all essential for web development.
+          This project helps you understand structure, semantic tags, and layout basics.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
-        {/* Page Structure */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Structure */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Structure of the Blog Page
         </h2>
+
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>&lt;header&gt;</strong> — Contains the blog title and navigation links.</li>
-          <li><strong>&lt;main&gt;</strong> — Holds the main blog posts.</li>
-          <li><strong>&lt;article&gt;</strong> — Each individual blog post.</li>
-          <li><strong>&lt;aside&gt;</strong> — Sidebar with recent posts or categories.</li>
-          <li><strong>&lt;footer&gt;</strong> — Copyright and contact info.</li>
+          <li><strong>&lt;header&gt;</strong> — Blog title + navigation links.</li>
+          <li><strong>&lt;main&gt;</strong> — Contains posts.</li>
+          <li><strong>&lt;article&gt;</strong> — Each blog post.</li>
+          <li><strong>&lt;aside&gt;</strong> — Sidebar content.</li>
+          <li><strong>&lt;footer&gt;</strong> — Footer section.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Example Code */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Example HTML Code
         </h2>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
+        <pre
+          className={`p-5 rounded-lg mb-6 overflow-x-auto border transition ${
+            darkMode
+              ? "bg-[#1a1f29] text-pink-300 border-gray-700"
+              : "bg-gray-100 text-[#d63384]"
+          }`}
+        >
 {`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,20 +96,20 @@ const Project2SimpleBlog = () => {
     <article>
       <h2>My First Blog Post</h2>
       <p><em>Posted on November 12, 2025 by Bhupendra Singh</em></p>
-      <p>Welcome to my first blog post! In this article, I will share my journey of learning HTML and how it helped me build my first website.</p>
+      <p>Welcome to my first blog post... </p>
     </article>
 
     <article>
       <h2>Learning Web Development</h2>
       <p><em>Posted on November 10, 2025</em></p>
-      <p>Web development is fun and creative. You can design, code, and share your ideas with the world through web pages!</p>
+      <p>Web development is fun and creative...</p>
     </article>
   </main>
 
   <!-- Sidebar -->
   <aside>
     <h3>About Me</h3>
-    <p>Hello! I'm Bhupendra Singh, a web developer and student. I love coding and sharing knowledge.</p>
+    <p>Hello! I'm Bhupendra Singh...</p>
   </aside>
 
   <!-- Footer -->
@@ -92,115 +121,181 @@ const Project2SimpleBlog = () => {
 </html>`}
         </pre>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
-        {/* Visual Layout Demo */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Layout Preview */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Blog Page Layout Preview
         </h2>
 
-        <div className="bg-[#eef5ff] border border-[#1a5276] p-6 rounded-lg mb-8">
-          <header className="bg-[#1a5276] text-white p-3 rounded mb-3 text-center">
+        <div
+          className={`p-6 rounded-lg mb-8 border transition ${
+            darkMode ? "bg-[#1a1f29] border-blue-900" : "bg-[#eef5ff] border-[#1a5276]"
+          }`}
+        >
+          <header
+            className={`p-3 rounded mb-3 text-center ${
+              darkMode ? "bg-blue-900 text-white" : "bg-[#1a5276] text-white"
+            }`}
+          >
             <h2 className="text-xl font-semibold">My Simple Blog</h2>
             <p>Home | About | Contact</p>
           </header>
 
-          <main className="bg-green-50 border border-green-300 rounded p-3 mb-3">
-            <article className="bg-white shadow p-3 rounded mb-3">
-              <h3 className="text-[#1a5276] font-semibold">My First Blog Post</h3>
-              <p className="text-sm text-gray-600 mb-2">Posted by Bhupendra Singh</p>
-              <p>
-                Welcome to my first blog post! In this article, I will share my
-                journey of learning HTML.
+          <main
+            className={`rounded p-3 mb-3 border ${
+              darkMode
+                ? "bg-[#0e151f] border-gray-700"
+                : "bg-green-50 border-green-300"
+            }`}
+          >
+            <article
+              className={`p-3 rounded mb-3 shadow ${
+                darkMode ? "bg-[#161b22] text-gray-200" : "bg-white"
+              }`}
+            >
+              <h3 className={`${darkMode ? "text-blue-300" : "text-[#1a5276]"} font-semibold`}>
+                My First Blog Post
+              </h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                Posted by Bhupendra Singh
               </p>
+              <p>Welcome to my first blog post! I will share my HTML journey.</p>
             </article>
 
-            <article className="bg-white shadow p-3 rounded">
-              <h3 className="text-[#1a5276] font-semibold">Learning Web Development</h3>
-              <p className="text-sm text-gray-600 mb-2">Posted on November 10, 2025</p>
-              <p>
-                Web development is fun and creative. You can share your ideas
-                with the world through web pages!
+            <article
+              className={`p-3 rounded shadow ${
+                darkMode ? "bg-[#161b22] text-gray-200" : "bg-white"
+              }`}
+            >
+              <h3 className={`${darkMode ? "text-blue-300" : "text-[#1a5276]"} font-semibold`}>
+                Learning Web Development
+              </h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                Posted on November 10, 2025
               </p>
+              <p>Web development is fun and creative!</p>
             </article>
           </main>
 
-          <aside className="bg-yellow-50 border border-yellow-300 rounded p-3 mb-3">
-            <h4 className="text-[#0d47a1] font-semibold">About Me</h4>
-            <p>I'm Bhupendra Singh, a web developer passionate about coding.</p>
+          <aside
+            className={`rounded p-3 mb-3 border ${
+              darkMode
+                ? "bg-yellow-900 border-yellow-700 text-gray-200"
+                : "bg-yellow-50 border-yellow-300"
+            }`}
+          >
+            <h4 className={`${darkMode ? "text-blue-300" : "text-[#0d47a1]"} font-semibold`}>
+              About Me
+            </h4>
+            <p>I'm Bhupendra Singh, a passionate web developer.</p>
           </aside>
 
-          <footer className="bg-gray-200 p-2 text-center rounded text-gray-700">
+          <footer
+            className={`p-2 text-center rounded ${
+              darkMode ? "bg-gray-800 text-gray-300" : "bg-gray-200 text-gray-700"
+            }`}
+          >
             © 2025 My Simple Blog
           </footer>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
-        {/* Explanation Section */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* Explanation */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Explanation
         </h2>
+
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li><strong>&lt;header&gt;</strong> defines the top of the blog page.</li>
-          <li><strong>&lt;nav&gt;</strong> contains links for navigation.</li>
-          <li><strong>&lt;main&gt;</strong> wraps all blog content.</li>
+          <li><strong>&lt;header&gt;</strong> defines the top of the page.</li>
+          <li><strong>&lt;nav&gt;</strong> contains the navigation links.</li>
+          <li><strong>&lt;main&gt;</strong> holds the main blog content.</li>
           <li><strong>&lt;article&gt;</strong> defines each blog post.</li>
-          <li><strong>&lt;aside&gt;</strong> provides extra information like author bio.</li>
-          <li><strong>&lt;footer&gt;</strong> is for copyright and credits.</li>
+          <li><strong>&lt;aside&gt;</strong> contains sidebar content.</li>
+          <li><strong>&lt;footer&gt;</strong> provides credits & copyright.</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
-        {/* Table Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">📊 Tags Used</h2>
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-8">
-          <thead className="bg-[#1a5276] text-white">
+        {/* Table */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
+          📊 Tags Used
+        </h2>
+
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-8 ${
+            darkMode ? "border border-gray-600" : "border border-gray-300"
+          }`}
+        >
+          <thead className={`${darkMode ? "bg-blue-900" : "bg-[#1a5276]"} text-white`}>
             <tr>
-              <th className="border border-gray-300 p-2">Tag</th>
-              <th className="border border-gray-300 p-2">Purpose</th>
+              <th className="border p-2">Tag</th>
+              <th className="border p-2">Purpose</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
               <td className="border p-2">&lt;header&gt;</td>
-              <td className="border p-2">Defines blog title and navigation area</td>
+              <td className="border p-2">Contains blog title & navigation</td>
             </tr>
             <tr>
               <td className="border p-2">&lt;main&gt;</td>
-              <td className="border p-2">Holds the main blog posts</td>
+              <td className="border p-2">Holds main blog posts</td>
             </tr>
             <tr>
               <td className="border p-2">&lt;article&gt;</td>
-              <td className="border p-2">Each independent blog post</td>
+              <td className="border p-2">Individual blog post</td>
             </tr>
             <tr>
               <td className="border p-2">&lt;aside&gt;</td>
-              <td className="border p-2">Displays sidebar content or author info</td>
+              <td className="border p-2">Sidebar content</td>
             </tr>
             <tr>
               <td className="border p-2">&lt;footer&gt;</td>
-              <td className="border p-2">Contains footer text and credits</td>
+              <td className="border p-2">Footer info</td>
             </tr>
           </tbody>
         </table>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">📋 Summary</h2>
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-400" : "text-[#0d47a1]"
+          }`}
+        >
+          📋 Summary
+        </h2>
+
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-          <li>A simple blog can be made using only HTML structure.</li>
-          <li>Use semantic tags to organize content logically.</li>
-          <li>Later, CSS can be added for styling and layout.</li>
-          <li>This project is perfect for HTML beginners.</li>
+          <li>A simple blog can be built using semantic HTML.</li>
+          <li>Semantic tags improve structure and clarity.</li>
+          <li>CSS can later enhance layout and design.</li>
+          <li>This project is ideal for HTML beginners.</li>
         </ul>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className="text-center text-gray-600 dark:text-gray-400 text-sm mt-10">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> November 2025
+            <strong className="text-blue-600 dark:text-blue-400">Author:</strong>{" "}
+            Bhupendra Singh <br />
+            <strong className="text-blue-600 dark:text-blue-400">Upload Date:</strong>{" "}
+            November 2025
           </p>
         </footer>
       </div>

@@ -50,6 +50,7 @@ const lectureComponents = {
   'setup': SetUp,
   'text-formatting': TextFormatting,
   'lists-link': ListsLink,
+  'image-and-comment': ImageComment,
   'bio-page': BioPage,
   'block-inline': BlockInline,
   'semantic': Semantic,

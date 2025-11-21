@@ -3,17 +3,11 @@ import Sidebar from "./layout/Sidebar";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import AuthModal from "./AuthModal";
-import { ThemeProvider, ThemeContext } from "../contexts/ThemeContext";
-import { AuthProvider, useAuth } from "../contexts/AuthContext";
+import { ThemeContext } from "../contexts/ThemeContext";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function Layout({ children }) {
-  return (
-    <AuthProvider>
-      <ThemeProvider>
-        <LayoutContent>{children}</LayoutContent>
-      </ThemeProvider>
-    </AuthProvider>
-  );
+  return <LayoutContent>{children}</LayoutContent>;
 }
 
 function LayoutContent({ children }) {
