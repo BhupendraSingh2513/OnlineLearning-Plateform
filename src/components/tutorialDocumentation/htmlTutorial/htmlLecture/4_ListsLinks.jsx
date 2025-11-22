@@ -18,7 +18,7 @@ const ListsLinks = () => {
           className={`text-3xl sm:text-4xl font-bold text-center mb-6 
           ${darkMode ? "text-[#38bdf8]" : "text-[#1a5276]"}`}
         >
-          🔗 HTML Lists & Links
+          🔗 Lists & Links
         </h1>
 
         {/* Introduction */}

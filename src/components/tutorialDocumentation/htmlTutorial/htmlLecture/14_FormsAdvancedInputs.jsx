@@ -23,7 +23,7 @@ const FormsAdvancedInputs = () => {
             darkMode ? "text-blue-400" : "text-[#1a5276]"
           }`}
         >
-          🧩 HTML — Forms Advanced Inputs
+          🧩 Forms Advanced Inputs
         </h1>
 
         {/* Intro */}

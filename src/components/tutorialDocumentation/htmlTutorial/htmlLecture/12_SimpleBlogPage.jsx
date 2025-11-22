@@ -21,7 +21,7 @@ const Project2SimpleBlog = () => {
             darkMode ? "text-blue-400" : "text-[#1a5276]"
           }`}
         >
-          📝 Project — Simple Blog Page (HTML)
+          📝Simple Blog Page (Project)
         </h1>
 
         {/* Introduction */}

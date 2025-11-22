@@ -21,7 +21,7 @@ const MetadataAndLinking = () => {
             darkMode ? "text-blue-300" : "text-[#1a5276]"
           }`}
         >
-          🌐 HTML — Metadata & Linking
+          🌐 Metadata & Linking
         </h1>
 
         {/* Intro */}

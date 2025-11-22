@@ -57,7 +57,7 @@ const ContactFeedbackForm = () => {
             darkMode ? "text-blue-300" : "text-[#1a5276]"
           }`}
         >
-          📬 HTML — Advanced Contact & Feedback Form
+          📬 Advanced Contact & Feedback Form
         </h1>
 
         {/* Introduction */}

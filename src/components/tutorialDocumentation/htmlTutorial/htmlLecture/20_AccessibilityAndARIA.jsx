@@ -18,7 +18,7 @@ const AccessibilityAndARIA = () => {
           className={`text-4xl font-bold text-center mb-8 transition-all 
           ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}
         >
-          ♿ HTML — Accessibility & ARIA
+          ♿ Accessibility & ARIA
         </h1>
 
         {/* Introduction */}

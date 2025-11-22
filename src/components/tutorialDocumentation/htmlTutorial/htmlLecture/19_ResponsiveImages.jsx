@@ -21,7 +21,7 @@ const ResponsiveImages = () => {
             ${darkMode ? "text-blue-300" : "text-[#1a5276]"}
           `}
         >
-          🖼️ HTML — Responsive Images
+          🖼️ Responsive Images
         </h1>
 
         {/* Introduction */}

@@ -23,7 +23,7 @@ const Tables = () => {
             darkMode ? "text-blue-300" : "text-[#1a5276]"
           }`}
         >
-          📋 HTML — Tables
+          📋 Tables
         </h1>
 
         {/* Introduction */}

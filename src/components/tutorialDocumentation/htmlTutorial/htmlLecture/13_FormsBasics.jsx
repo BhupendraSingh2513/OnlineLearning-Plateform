@@ -21,7 +21,7 @@ const FormsBasics = () => {
             darkMode ? "text-blue-400" : "text-[#1a5276]"
           }`}
         >
-          📋 HTML — Forms Basics
+          📋 Forms Basics
         </h1>
 
         {/* Introduction */}

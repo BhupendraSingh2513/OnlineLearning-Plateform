@@ -1,9 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const PseudoClassesElements = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-colors duration-300
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-colors duration-300
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
 
         {/* Title */}
         <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-8">
@@ -23,13 +32,13 @@ const PseudoClassesElements = () => {
         </h2>
 
         <p className="text-lg mb-4">
-          Pseudo-classes apply styles when an element is in a **specific state** such as:
+          Pseudo-classes apply styles when an element is in a <strong>specific state</strong> such as:
         </p>
 
         <ul className="list-disc list-inside ml-4 text-lg mb-6">
           <li><strong>:hover</strong> — when the mouse is over an element</li>
-          <li><strong>:active</strong> — when an element is being clicked</li>
-          <li><strong>:focus</strong> — when an input is focused</li>
+          <li><strong>:active</strong> — when element is clicked</li>
+          <li><strong>:focus</strong> — when input is focused</li>
           <li><strong>:visited</strong> — visited links</li>
         </ul>
 
@@ -79,7 +88,7 @@ input:focus {
         </h2>
 
         <p className="text-lg mb-4">
-          Pseudo-elements create **elements that do not exist in HTML**, but can be styled using CSS.
+          Pseudo-elements create <strong>elements that do not exist in HTML</strong>, but can be styled using CSS.
         </p>
 
         <ul className="list-disc list-inside ml-4 text-lg mb-6">
@@ -123,15 +132,10 @@ p::first-letter {
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Before/After Box Demo */}
+        {/* Box Demo */}
         <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
           🔹 ::before & ::after Box Example
         </h2>
-
-        <p className="text-lg mb-4">
-          You can use ::before and ::after to create shapes, ribbons, badges, highlights,
-          and decorative boxes.
-        </p>
 
         <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
 {`.box {
@@ -166,7 +170,6 @@ p::first-letter {
 }`}
         </pre>
 
-        {/* Live Box Demo */}
         <div className="relative bg-[#4e73df] text-white p-6 rounded-lg mb-10 before:content-[''] before:absolute before:-top-3 before:left-4 before:w-5 before:h-5 before:bg-[#1c3faa] before:rounded-md after:content-['NEW'] after:absolute after:-top-4 after:right-4 after:bg-[#f6c23e] after:text-black after:px-2 after:py-0.5 after:text-xs after:rounded">
           This is a box with ::before and ::after decorations.
         </div>
@@ -179,11 +182,11 @@ p::first-letter {
         </h2>
 
         <ul className="list-disc list-inside ml-4 text-lg mb-6">
-          <li><strong>Pseudo-classes</strong> style **states** (:hover, :active, :focus)</li>
-          <li><strong>Pseudo-elements</strong> create **virtual elements** (::before, ::after)</li>
-          <li><code>::before</code> & <code>::after</code> require <strong>content</strong> property</li>
-          <li>Great for animations, button effects, ribbons, highlights</li>
-          <li>No extra HTML needed — cleaner and faster</li>
+          <li><strong>Pseudo-classes</strong> style <strong>element states</strong> (:hover, :active, :focus)</li>
+          <li><strong>Pseudo-elements</strong> create <strong>virtual content</strong> (::before, ::after)</li>
+          <li><code>::before</code> & <code>::after</code> require <strong>content</strong></li>
+          <li>Perfect for UI design effects</li>
+          <li>No extra HTML needed — cleaner code</li>
         </ul>
 
         {/* Footer */}

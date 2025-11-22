@@ -1,31 +1,41 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const TailwindIntro = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-colors duration-300
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-colors 
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
 
         {/* Title */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+        <h1
+          className={`text-3xl sm:text-4xl font-bold text-center mb-6 transition-colors
+          ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}
+        >
           🌬️ Tailwind CSS Introduction — Utility-First Styling
         </h1>
 
         <p className="text-lg mb-4">
-          Tailwind CSS is a <strong className="text-blue-600">utility-first CSS framework</strong> 
+          Tailwind CSS is a <strong className="text-blue-500">utility-first CSS framework</strong> 
           that provides low-level classes like <code>p-4</code>, <code>text-xl</code>, 
           <code>bg-blue-500</code> to build modern UI quickly — without writing custom CSS files.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* What is Tailwind */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 What is Utility-First Styling?
         </h2>
 
-        <p className="text-lg mb-4">
-          Utility-first means instead of writing CSS like:
-        </p>
+        <p className="text-lg mb-4">Utility-first means instead of writing CSS like:</p>
 
         <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg overflow-x-auto mb-6">
 {`/* Traditional CSS */
@@ -35,7 +45,6 @@ const TailwindIntro = () => {
   color: white;
   border-radius: 8px;
 }`}
-
         </pre>
 
         <p className="text-lg mb-4">You directly write Tailwind classes in your HTML or JSX:</p>
@@ -46,93 +55,83 @@ const TailwindIntro = () => {
 </button>`}
         </pre>
 
-        <div className="bg-blue-50 border-l-4 border-blue-600 p-4 mb-6">
-          <p className="text-blue-800">
-            You don't create CSS classes — just combine tiny utilities to design quickly.
-          </p>
+        <div
+          className={`border-l-4 p-4 mb-6 
+          ${darkMode ? "bg-blue-900 border-blue-400 text-blue-200" : "bg-blue-50 border-blue-600 text-blue-800"}`}
+        >
+          You don't create CSS classes — just combine tiny utilities to design quickly.
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Why Tailwind */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Why Use Tailwind CSS?
         </h2>
 
         <ul className="list-disc list-inside ml-4 mb-6 text-lg">
           <li>⚡ Build UI fast without writing CSS manually</li>
-          <li>🎨 Highly customizable (colors, fonts, spacing)</li>
-          <li>📱 Responsive design using simple classes (sm:, md:, lg:)</li>
-          <li>🧩 No naming confusion like BEM or custom classes</li>
-          <li>🛠 Perfect for React, Next.js, Vue, and modern apps</li>
+          <li>🎨 Highly customizable</li>
+          <li>📱 Responsive built-in</li>
+          <li>🧩 No class naming confusion</li>
+          <li>🛠 Great for React & modern apps</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Utility Examples */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Common Tailwind Utilities
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base">
-            <thead className="bg-[#1a5276] text-white">
+          <table
+            className={`w-full border-collapse text-center text-sm sm:text-base 
+            ${darkMode ? "border-gray-700 text-gray-200" : "border-gray-300 text-gray-800"}`}
+          >
+            <thead className={`${darkMode ? "bg-blue-600" : "bg-[#1a5276]"} text-white`}>
               <tr>
-                <th className="border border-gray-300 p-2">Category</th>
-                <th className="border border-gray-300 p-2">Examples</th>
+                <th className="border p-2">Category</th>
+                <th className="border p-2">Examples</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="border p-2">Spacing</td>
-                <td className="border p-2">p-4, m-2, px-6, py-3</td>
-              </tr>
-              <tr>
-                <td className="border p-2">Colors</td>
-                <td className="border p-2">bg-blue-500, text-gray-700</td>
-              </tr>
-              <tr>
-                <td className="border p-2">Typography</td>
-                <td className="border p-2">text-xl, font-bold, tracking-wide</td>
-              </tr>
-              <tr>
-                <td className="border p-2">Flex Layout</td>
-                <td className="border p-2">flex, justify-center, items-center</td>
-              </tr>
-              <tr>
-                <td className="border p-2">Border & Radius</td>
-                <td className="border p-2">rounded-lg, border-2</td>
-              </tr>
-              <tr>
-                <td className="border p-2">Effects</td>
-                <td className="border p-2">shadow-lg, opacity-75</td>
-              </tr>
+              <tr><td className="border p-2">Spacing</td><td className="border p-2">p-4, m-2, px-6, py-3</td></tr>
+              <tr><td className="border p-2">Colors</td><td className="border p-2">bg-blue-500, text-gray-700</td></tr>
+              <tr><td className="border p-2">Typography</td><td className="border p-2">text-xl, font-bold</td></tr>
+              <tr><td className="border p-2">Flex Layout</td><td className="border p-2">flex, justify-center</td></tr>
+              <tr><td className="border p-2">Border</td><td className="border p-2">rounded-lg, border-2</td></tr>
+              <tr><td className="border p-2">Effects</td><td className="border p-2">shadow-lg, opacity-75</td></tr>
             </tbody>
           </table>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Live Demo */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Live Demo — Creating a Card Using Only Tailwind
         </h2>
 
-        <div className="p-6 bg-gray-100 rounded-lg shadow-inner mb-8">
-          <div className="bg-white p-6 rounded-xl shadow-lg max-w-sm mx-auto">
-            <h3 className="text-xl font-semibold text-[#1a5276] mb-2">
+        <div className={`p-6 rounded-lg shadow-inner mb-8 ${darkMode ? "bg-gray-700" : "bg-gray-100"}`}>
+          <div
+            className={`p-6 rounded-xl shadow-lg max-w-sm mx-auto transition 
+            ${darkMode ? "bg-gray-900 text-gray-200" : "bg-white text-gray-700"}`}
+          >
+            <h3 className={`text-xl font-semibold mb-2 ${darkMode ? "text-blue-300" : "text-[#1a5276]"}`}>
               Tailwind Card
             </h3>
-            <p className="text-gray-700 mb-4">
-              This card is built using ONLY utility classes.
-            </p>
-            <button className="bg-[#1a5276] text-white px-5 py-2 rounded-md shadow hover:bg-[#163f5a]">
+            <p className="mb-4">This card is built using ONLY utility classes.</p>
+            <button
+              className={`px-5 py-2 rounded-md shadow transition
+              ${darkMode ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1a5276] hover:bg-[#163f5a] text-white"}`}
+            >
               Learn More
             </button>
           </div>
         </div>
 
-        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg overflow-x-auto mb-6">
+        <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
 {`<div class="bg-white p-6 rounded-xl shadow-lg">
   <h3 class="text-xl text-blue-700 font-semibold">Tailwind Card</h3>
   <p class="text-gray-700">This card uses utility classes only.</p>
@@ -140,16 +139,12 @@ const TailwindIntro = () => {
 </div>`}
         </pre>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Responsive Design */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
           🔹 Tailwind Responsive Classes
         </h2>
-
-        <p className="text-lg mb-4">
-          Tailwind uses **mobile-first responsive prefixes** like:
-        </p>
 
         <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-4 overflow-x-auto">
 {`text-lg        /* default (mobile) */
@@ -158,62 +153,57 @@ md:text-2xl    /* medium screens */
 lg:text-3xl    /* large screens */`}
         </pre>
 
-        <div className="bg-green-100 text-center p-4 rounded-lg mb-8">
+        <div className="text-center p-4 rounded-lg mb-8 bg-green-200 dark:bg-green-900 ">
           <h1 className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-[#0d47a1]">
             Resize the browser — text grows with breakpoints!
           </h1>
         </div>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Benefits */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Benefits of Utility-First CSS</h2>
+        <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
+          🔹 Benefits of Utility-First CSS
+        </h2>
 
         <ul className="list-disc list-inside ml-4 mb-8 text-lg">
-          <li>No more switching between HTML & CSS files</li>
-          <li>Faster development with reusable utilities</li>
-          <li>You avoid naming CSS classes</li>
-          <li>Massive design consistency</li>
-          <li>Perfect for React components</li>
+          <li>No separate CSS file editing</li>
+          <li>Faster development</li>
+          <li>Cleaner component structure</li>
+          <li>Better consistency</li>
+          <li>Perfect for React apps</li>
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">📋 Summary — Tailwind CSS Intro</h2>
+        <h2 className={`text-2xl font-semibold mb-4 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
+          📋 Summary — Tailwind CSS Intro
+        </h2>
 
-        <table className="w-full border-collapse border border-gray-300 text-center text-sm sm:text-base mb-10">
-          <thead className="bg-[#1a5276] text-white">
+        <table
+          className={`w-full border-collapse text-center text-sm sm:text-base mb-10 
+          ${darkMode ? "border-gray-700 text-gray-200" : "border-gray-300 text-gray-700"}`}
+        >
+          <thead className={`${darkMode ? "bg-blue-600" : "bg-[#1a5276]"} text-white`}>
             <tr>
               <th className="border p-2">Topic</th>
               <th className="border p-2">Explanation</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className="border p-2">Utility-First</td>
-              <td className="border p-2">Small reusable classes instead of writing CSS</td>
-            </tr>
-            <tr>
-              <td className="border p-2">Example</td>
-              <td className="border p-2">p-4 bg-blue-500 text-white rounded-lg</td>
-            </tr>
-            <tr>
-              <td className="border p-2">Responsive Classes</td>
-              <td className="border p-2">sm:, md:, lg:, xl:</td>
-            </tr>
-            <tr>
-              <td className="border p-2">Benefits</td>
-              <td className="border p-2">Fast, clean, scalable UI development</td>
-            </tr>
+            <tr><td className="border p-2">Utility-First</td><td className="border p-2">Reusable classes</td></tr>
+            <tr><td className="border p-2">Example</td><td className="border p-2">p-4 bg-blue-500</td></tr>
+            <tr><td className="border p-2">Responsive</td><td className="border p-2">sm:, md:, lg:</td></tr>
+            <tr><td className="border p-2">Advantage</td><td className="border p-2">Fast clean UI</td></tr>
           </tbody>
         </table>
 
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className={`text-center text-sm mt-10 ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> November 2025
+            <strong className={`${darkMode ? "text-blue-300" : "text-blue-600"}`}>Author:</strong> Bhupendra Singh <br />
+            <strong className={`${darkMode ? "text-blue-300" : "text-blue-600"}`}>Upload Date:</strong> November 2025
           </p>
         </footer>
 

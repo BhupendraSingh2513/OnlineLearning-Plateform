@@ -23,7 +23,7 @@ const FormsAttributesValidation = () => {
             darkMode ? "text-blue-400" : "text-[#1a5276]"
           }`}
         >
-          ✅ HTML — Form Attributes & Validation
+          ✅ Form Attributes & Validation
         </h1>
 
         {/* Introduction */}

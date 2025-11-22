@@ -18,7 +18,7 @@ const FiguresAndCaptions = () => {
           className={`text-4xl font-bold text-center mb-8 transition-all
           ${darkMode ? "text-[#38bdf8]" : "text-[#1a5276]"}`}
         >
-          🖼️ HTML — Figures & Captions
+          🖼️ Figures & Captions
         </h1>
 
         {/* Introduction */}

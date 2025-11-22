@@ -18,7 +18,7 @@ const SemanticTags = () => {
           className={`text-4xl font-bold text-center mb-8
           ${darkMode ? "text-[#38bdf8]" : "text-[#1a5276]"}`}
         >
-          🧩 HTML — Semantic Tags
+          🧩 Semantic Tags
         </h1>
 
         {/* Introduction */}

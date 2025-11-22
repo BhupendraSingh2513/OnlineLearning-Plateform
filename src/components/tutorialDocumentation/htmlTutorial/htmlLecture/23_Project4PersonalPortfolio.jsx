@@ -23,7 +23,7 @@ const PersonalPortfolio = () => {
             darkMode ? "text-[#58a6ff]" : "text-[#1a5276]"
           }`}
         >
-          💼 HTML Project — Personal Portfolio Website
+          💼 Personal Portfolio Website(Project)
         </h1>
 
         {/* Introduction */}

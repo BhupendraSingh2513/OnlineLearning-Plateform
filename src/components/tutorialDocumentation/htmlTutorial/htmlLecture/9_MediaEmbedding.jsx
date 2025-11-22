@@ -18,7 +18,7 @@ const MediaEmbedding = () => {
           className={`text-4xl font-bold text-center mb-8 
           ${darkMode ? "text-[#38bdf8]" : "text-[#1a5276]"}`}
         >
-          🎥 HTML — Media Embedding
+          🎥 Media Embedding
         </h1>
 
         {/* Intro */}

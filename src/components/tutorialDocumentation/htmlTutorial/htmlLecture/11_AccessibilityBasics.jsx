@@ -21,7 +21,7 @@ const AccessibilityBasics = () => {
             darkMode ? "text-blue-400" : "text-[#1a5276]"
           }`}
         >
-          ♿ HTML — Accessibility Basics
+          ♿ Accessibility Basics
         </h1>
 
         {/* Introduction */}

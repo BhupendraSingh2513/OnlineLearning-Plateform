@@ -1,9 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const ResponsiveDesign = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-colors duration-300
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-colors duration-300
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
 
         {/* Title */}
         <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-8">
@@ -50,10 +59,8 @@ const ResponsiveDesign = () => {
 
 /* Desktop and above */
 @media (min-width: 1024px) {
-  .box {
     width: 33%;
     font-size: 18px;
-  }
 }`}
         </pre>
 
@@ -217,6 +224,7 @@ const ResponsiveDesign = () => {
             <strong className="text-blue-600">Upload:</strong> December 2025
           </p>
         </footer>
+
       </div>
     </div>
   );

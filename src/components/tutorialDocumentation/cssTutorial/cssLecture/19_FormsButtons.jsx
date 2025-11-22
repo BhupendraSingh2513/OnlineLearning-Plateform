@@ -1,9 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const FormsButtons = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-colors duration-300
+      ${darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"}`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-colors duration-300
+        ${darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"}`}
+      >
 
         {/* Title */}
         <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-8">
@@ -25,7 +34,7 @@ const FormsButtons = () => {
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Inputs Styling */}
+        {/* Styling Inputs */}
         <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
           🔹 Styling Input Fields
         </h2>
@@ -64,12 +73,10 @@ input:focus {
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Error & Success */}
+        {/* Error / Success Inputs */}
         <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
           🔹 Error & Success Input States
         </h2>
-
-        <h3 className="text-xl font-semibold text-[#0d47a1] mb-2">CSS:</h3>
 
         <pre className="bg-gray-100 text-[#d63384] p-5 rounded-lg mb-6 overflow-x-auto">
 {`.input-error {
@@ -103,7 +110,7 @@ input:focus {
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Buttons Section */}
+        {/* Buttons */}
         <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
           🔹 Styling Buttons — Hover & Active
         </h2>
@@ -150,7 +157,7 @@ button:active {
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Form UI Demo */}
+        {/* Form UI */}
         <h2 className="text-2xl font-semibold text-[#0d47a1] mb-4">
           🔹 Complete Form UI Example
         </h2>
@@ -197,9 +204,9 @@ input, button {
         <ul className="list-disc list-inside ml-4 text-lg mb-6">
           <li>Use padding + border-radius to make inputs clean</li>
           <li>Use <strong>:focus</strong> to highlight active input fields</li>
-          <li>Use states: <strong>:hover</strong>, <strong>:active</strong> for buttons</li>
-          <li>Use transitions for smooth animations</li>
-          <li>Apply error/success colors for validation UI</li>
+          <li>Use hover & active states for buttons</li>
+          <li>Use transitions for smooth feel</li>
+          <li>Validation UI with success/error styles</li>
         </ul>
 
         {/* Footer */}
