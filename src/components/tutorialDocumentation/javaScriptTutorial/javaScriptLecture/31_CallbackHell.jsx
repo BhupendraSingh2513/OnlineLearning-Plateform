@@ -1,38 +1,49 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const CallbackHell = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      {/* Main Card */}
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
-        
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 ${
+          darkMode ? "bg-gray-800 border-[#4db6ac]" : "bg-white border-[#1a5276]"
+        }`}
+      >
         {/* Title */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+        <h1 className="text-3xl sm:text-4xl font-bold text-center mb-6 text-[#1a5276] dark:text-[#4db6ac]">
           📘 Callback Hell in JavaScript
         </h1>
 
         {/* Definition */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Definition</h2>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Definition
+          </h2>
           <p className="text-lg mb-4">
             <strong className="text-blue-600">Callback Hell</strong> occurs when multiple
             asynchronous operations are nested inside each other, creating code that is
-            difficult to read, debug, and maintain. It’s often caused by callbacks used for
-            handling asynchronous tasks like API calls, timers, or file operations.
+            difficult to read, debug, and maintain.
           </p>
-          <p className="text-lg mb-4">
-            In simple words: <strong className="text-blue-600">Callback Hell</strong> is when you
-            have callbacks inside callbacks, forming a{" "}
-            <strong className="text-blue-600">“pyramid of doom”</strong>.
+          <p className="text-lg">
+            It forms a <strong className="text-blue-600">“pyramid of doom”</strong>.
           </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Syntax */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Syntax Example</h2>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto mb-4">
+          <h2 className="text-2xl font-semibold text-[#0d47a1] dark:text-[#64b5f6] mb-3">
+            🔹 Syntax Example
+          </h2>
+
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto mb-4">
 {`asyncOperation1(function(result1) {
     asyncOperation2(result1, function(result2) {
         asyncOperation3(result2, function(result3) {
@@ -43,17 +54,17 @@ const CallbackHell = () => {
     });
 });`}
           </pre>
-          <p className="text-lg mb-4">
-            This deep nesting quickly becomes messy as more asynchronous operations are added.
-          </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
-        {/* Example 1 */}
+        {/* Example: Callback Hell */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Example: Callback Hell</h2>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto mb-4">
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Example: Callback Hell
+          </h2>
+
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto mb-4">
 {`// Function that accepts a callback
 function getData(data, nextData) {
   setTimeout(() => {
@@ -77,18 +88,17 @@ getData(1, () => {
   });
 });`}
           </pre>
-          <p className="text-lg mb-4">
-            As you can see, callbacks are nested inside each other — forming a pyramid structure
-            that becomes hard to maintain.
-          </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
-        {/* Example 2 - Refactor */}
+        {/* Refactored Example */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Refactored Code Example</h2>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto mb-4">
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Refactored Code Example
+          </h2>
+
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto mb-4">
 {`function getData(data, nextData) {
   setTimeout(() => {
     console.log("Data:", data);
@@ -116,40 +126,34 @@ function step1() {
 
 step1();`}
           </pre>
-          <p className="text-lg mb-4">
-            This version improves readability by separating each step into its own function.
+
+          <p className="text-lg">
+            This improves readability and structure.
           </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
-        {/* Avoiding Callback Hell */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* How to Avoid */}
+        <section>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
             🔹 How to Avoid Callback Hell
           </h2>
-          <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>
-              ✅ Use <strong className="text-blue-600">Promises</strong> to chain asynchronous
-              operations in a cleaner way.
-            </li>
-            <li>
-              ✅ Use <strong className="text-blue-600">async/await</strong> for readable and modern
-              asynchronous code.
-            </li>
-            <li>
-              ✅ Always handle errors properly inside callbacks.
-            </li>
+
+          <ul className="list-disc list-inside ml-4 text-lg space-y-2">
+            <li>Use Promises</li>
+            <li>Use async / await</li>
+            <li>Handle errors properly</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
-
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className="text-center text-sm mt-10 text-gray-600 dark:text-gray-400">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> October 2025
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Author:</strong>{" "}
+            Bhupendra Singh <br />
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Upload Date:</strong>{" "}
+            October 2025
           </p>
         </footer>
       </div>

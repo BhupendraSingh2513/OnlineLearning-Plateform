@@ -1,52 +1,52 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const Strings = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-all duration-300 ${
+          darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"
+        }`}
+      >
         
         {/* HEADER */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+        <h1
+          className={`text-3xl sm:text-4xl font-bold text-center mb-6 transition-colors duration-300 ${
+            darkMode ? "text-blue-300" : "text-[#1a5276]"
+          }`}
+        >
           📘 JavaScript Strings
         </h1>
-        <p className="text-lg mb-8 text-center">
+        <p className={`text-lg mb-8 text-center ${darkMode ? "text-gray-300" : "text-[#222]"}`}>
           Learn how to manipulate, compare, and format{" "}
-          <strong className="text-blue-600">Strings</strong> effectively in{" "}
-          <strong className="text-blue-600">JavaScript</strong>.
+          <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>Strings</strong> effectively in{" "}
+          <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>JavaScript</strong>.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`border-gray-300 dark:border-gray-600 my-8`} />
 
         {/* 🧠 Overview */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🧠 Overview</h2>
-        <p className="text-lg mb-4">
-          A <strong className="text-blue-600">String</strong> in JavaScript is a
+        <h2
+          className={`text-2xl font-semibold mb-3 transition-colors duration-300 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
+          🧠 Overview
+        </h2>
+        <p className={`text-lg mb-4 ${darkMode ? "text-gray-300" : "text-[#222]"}`}>
+          A <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>String</strong> in JavaScript is a
           sequence of characters enclosed within single, double, or backtick
           quotes. Strings are{" "}
-          <strong className="text-blue-600">immutable</strong> — once created,
+          <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>immutable</strong> — once created,
           their contents cannot be changed directly.
         </p>
-
-        <pre className="bg-gray-100 text-red-600 p-4 rounded-lg mb-8 text-sm sm:text-base overflow-x-auto">
-{`let str1 = "Hello";   // Double quotes
-let str2 = 'World';   // Single quotes
-let str3 = \`Hi \${str1}\`; // Template literal`}
-        </pre>
-
-        <hr className="border-gray-300 my-8" />
-
-        {/* 🧮 Common Methods */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🧮 Common String Methods</h2>
-        <ul className="list-disc list-inside ml-4 mb-8 text-lg">
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">length</code> – Returns the number of characters.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">toUpperCase()</code> – Converts text to uppercase.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">toLowerCase()</code> – Converts text to lowercase.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">slice(start, end)</code> – Extracts part of a string.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">trim()</code> – Removes whitespace.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">replaceAll(a, b)</code> – Replaces all matches.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">split(separator)</code> – Splits string into an array.</li>
-          <li><code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">repeat(n)</code> – Repeats string n times.</li>
-        </ul>
 
         <hr className="border-gray-300 my-8" />
 

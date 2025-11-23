@@ -1,42 +1,59 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const AsyncAwait = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 ${
+          darkMode ? "bg-gray-800 border-[#4db6ac]" : "bg-white border-[#1a5276]"
+        }`}
+      >
+        <h1 className="text-3xl sm:text-4xl font-bold text-center mb-6 text-[#1a5276] dark:text-[#4db6ac]">
           ⚡ Async–Await in JavaScript
         </h1>
 
         {/* Definition */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">📘 Definition</h2>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            📘 Definition
+          </h2>
           <p className="text-lg mb-4">
-            <strong className="text-blue-600">Async–Await</strong> is a modern way to handle
-            asynchronous operations in JavaScript. It’s built on top of{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">Promises</code> and allows asynchronous code to look and behave like
-            synchronous code — improving readability and maintainability.
+            <strong className="text-blue-600 dark:text-blue-300">Async–Await</strong> is a modern way
+            to handle asynchronous operations using{" "}
+            <code className="bg-gray-100 dark:bg-gray-700 text-red-600 dark:text-red-300 px-1.5 py-0.5 rounded">
+              Promises
+            </code>{" "}
+            making async code easier to read and maintain.
           </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Why Use */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">💡 Why Use Async–Await?</h2>
-          <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>Makes asynchronous code look synchronous.</li>
-            <li>Reduces callback hell and promise chaining complexity.</li>
-            <li>Improves readability and debugging.</li>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            💡 Why Use Async–Await?
+          </h2>
+          <ul className="list-disc list-inside ml-4 mb-6 text-lg space-y-2">
+            <li>Looks like synchronous code</li>
+            <li>Reduces callback hell</li>
+            <li>Improved readability and debugging</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Syntax */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🧩 Syntax</h2>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto mb-4">
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">🧩 Syntax</h2>
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto mb-4">
 {`async function functionName() {
   try {
     const result = await someAsyncOperation();
@@ -46,47 +63,35 @@ const AsyncAwait = () => {
   }
 }`}
           </pre>
-          <p className="text-lg mb-4">
-            The <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">async</code> keyword
-            makes a function return a <strong className="text-blue-600">Promise</strong>. <br />
-            The <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> keyword
-            pauses execution until the Promise resolves or rejects.
-          </p>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Basic Async */}
         <section className="mb-10">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">1️⃣ Basic Async Function</h3>
-          <p className="text-lg mb-4">
-            Async functions automatically return a Promise — even if you return a simple value.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <h3 className="text-xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            1️⃣ Basic Async Function
+          </h3>
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto">
 {`async function greet() {
   return "Hello from Async Function!";
 }
 
-greet().then((message) => console.log(message));
-// Output: Hello from Async Function!`}
+greet().then((message) => console.log(message));`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
-        {/* Await with Promise */}
+        {/* Await Example */}
         <section className="mb-10">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">2️⃣ Using Await with Promise</h3>
-          <p className="text-lg mb-4">
-            The <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> keyword
-            waits until a Promise resolves.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <h3 className="text-xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            2️⃣ Using Await with Promise
+          </h3>
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto">
 {`function fetchData() {
   return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve("Data fetched successfully!");
-    }, 2000);
+    setTimeout(() => resolve("Data fetched successfully!"), 2000);
   });
 }
 
@@ -100,23 +105,17 @@ getData();`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Error Handling */}
         <section className="mb-10">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">
-            3️⃣ Async–Await with Error Handling (try–catch)
+          <h3 className="text-xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            3️⃣ Async–Await with Error Handling
           </h3>
-          <p className="text-lg mb-4">
-            Use <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">try...catch</code> to
-            handle rejected promises or runtime errors gracefully.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto">
 {`function fetchUserData() {
   return new Promise((_, reject) => {
-    setTimeout(() => {
-      reject("Failed to fetch user data!");
-    }, 2000);
+    setTimeout(() => reject("Failed to fetch user data!"), 2000);
   });
 }
 
@@ -133,100 +132,62 @@ getUserData();`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Multiple Await */}
         <section className="mb-10">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">4️⃣ Multiple Await Statements</h3>
-          <p className="text-lg mb-4">
-            You can use multiple{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> statements
-            to perform asynchronous operations in sequence.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
-{`function taskOne() {
-  return new Promise((resolve) => setTimeout(() => resolve("Task 1 Done"), 1000));
-}
-function taskTwo() {
-  return new Promise((resolve) => setTimeout(() => resolve("Task 2 Done"), 1500));
-}
-
-async function runTasks() {
+          <h3 className="text-xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            4️⃣ Multiple Await Statements
+          </h3>
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto">
+{`async function runTasks() {
   const result1 = await taskOne();
-  console.log(result1);
-
   const result2 = await taskTwo();
-  console.log(result2);
+  console.log(result1, result2);
 }
 
 runTasks();`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Parallel Execution */}
         <section className="mb-10">
-          <h3 className="text-xl font-semibold text-[#0d47a1] mb-3">
+          <h3 className="text-xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
             5️⃣ Running Async Tasks in Parallel (Promise.all)
           </h3>
-          <p className="text-lg mb-4">
-            Use{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">Promise.all()</code> to
-            execute multiple asynchronous operations simultaneously.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
-{`function getUser() {
-  return new Promise((resolve) => setTimeout(() => resolve("User Loaded"), 1000));
-}
-function getPosts() {
-  return new Promise((resolve) => setTimeout(() => resolve("Posts Loaded"), 1500));
-}
-
-async function loadAllData() {
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 rounded-lg p-4 text-sm overflow-x-auto">
+{`async function loadAllData() {
   const [user, posts] = await Promise.all([getUser(), getPosts()]);
-  console.log(user);
-  console.log(posts);
+  console.log(user, posts);
 }
 
 loadAllData();`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-700 my-8" />
 
         {/* Key Points */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">💎 Key Points</h2>
-          <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">async</code> makes a
-              function return a Promise.
-            </li>
-            <li>
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> pauses
-              the function until the Promise settles.
-            </li>
-            <li>
-              Use <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">try...catch</code>{" "}
-              for proper error handling.
-            </li>
-            <li>
-              Combine{" "}
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> with{" "}
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">Promise.all()</code>{" "}
-              for efficient parallel execution.
-            </li>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            💎 Key Points
+          </h2>
+          <ul className="list-disc list-inside ml-4 mb-6 text-lg space-y-2">
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">async</code> → returns a Promise</li>
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">await</code> → pauses execution</li>
+            <li>Use <code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">try...catch</code> for safety</li>
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">Promise.all()</code> → parallel operations</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
-
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className="text-center text-sm mt-10 text-gray-600 dark:text-gray-300">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> October 2025
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Author:</strong> Bhupendra Singh
+            <br />
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Upload Date:</strong> October 2025
           </p>
         </footer>
       </div>

@@ -1,45 +1,57 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const Promises = () => {
-  return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+  const { darkMode } = useContext(ThemeContext);
 
+  return (
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 ${
+          darkMode ? "bg-gray-800 border-[#4db6ac]" : "bg-white border-[#1a5276]"
+        }`}
+      >
         {/* Heading */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+        <h1 className="text-3xl sm:text-4xl font-bold text-center mb-6 text-[#1a5276] dark:text-[#4db6ac]">
           📘 Promises in JavaScript
         </h1>
 
         {/* Definition */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Definition</h2>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Definition
+          </h2>
           <p className="text-lg mb-4">
-            A <strong className="text-blue-600">Promise</strong> in JavaScript represents the eventual{" "}
-            <strong className="text-blue-600">completion</strong> or{" "}
-            <strong className="text-blue-600">failure</strong> of an asynchronous operation.
-            It provides a cleaner and more readable way to handle async code compared to callbacks.
+            A <strong className="text-blue-600 dark:text-blue-300">Promise</strong> in JavaScript represents the eventual{" "}
+            <strong className="text-blue-600 dark:text-blue-300">completion</strong> or{" "}
+            <strong className="text-blue-600 dark:text-blue-300">failure</strong> of an asynchronous operation.
           </p>
 
           <p className="text-lg mb-3">A promise has three possible states:</p>
           <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li><strong className="text-blue-600">Pending:</strong> The operation is still in progress.</li>
-            <li><strong className="text-blue-600">Fulfilled:</strong> The operation completed successfully.</li>
-            <li><strong className="text-blue-600">Rejected:</strong> The operation failed with an error.</li>
+            <li><strong className="text-blue-600 dark:text-blue-300">Pending:</strong> Operation in progress.</li>
+            <li><strong className="text-blue-600 dark:text-blue-300">Fulfilled:</strong> Operation successful.</li>
+            <li><strong className="text-blue-600 dark:text-blue-300">Rejected:</strong> Operation failed.</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Syntax */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Syntax</h2>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Syntax
+          </h2>
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto">
 {`let promise = new Promise(function(resolve, reject) {
-  // Asynchronous code
-  if (/* success condition */) {
-      resolve("Success Message");
+  if (/* success */) {
+    resolve("Success Message");
   } else {
-      reject("Error Message");
+    reject("Error Message");
   }
 });
 
@@ -56,19 +68,20 @@ promise
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Promise Resolved */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Promise Resolved</h2>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Promise Resolved
+          </h2>
           <p className="text-lg mb-4">
-            A resolved promise represents a successful asynchronous operation handled using{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">resolve()</code>.
+            A <strong className="text-blue-600 dark:text-blue-300">resolve()</strong> indicates a successful async operation.
           </p>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto">
 {`let promise = new Promise(function(resolve, reject) {
-  let success = true; 
+  let success = true;
   if(success){
     resolve("Task Completed!");
   } else {
@@ -78,26 +91,23 @@ promise
 
 promise
   .then(function(message) {
-    console.log("Promise successfully Completed!");  
+    console.log("Promise Completed!");
   })
   .catch(function(error) {
-    console.log("Promise failed!");
-  });
-// Output: Task Completed!`}
+    console.log("Promise Failed!");
+  });`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Promise Rejected */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Promise Rejected</h2>
-          <p className="text-lg mb-4">
-            A rejected promise occurs when an operation fails, using{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">reject()</code>.
-          </p>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Promise Rejected
+          </h2>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto">
 {`let promise = new Promise(function(resolve, reject) {
   let success = false; 
   if(success){
@@ -109,26 +119,23 @@ promise
 
 promise
   .then(function(message) {
-    console.log("Promise successfully Completed!");
+    console.log("Promise Completed!");
   })
   .catch(function(error) {
     console.log("Promise Failed!");
-  });
-// Output: Error: Unable to load data!`}
+  });`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Promise Chaining */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Promise Chaining</h2>
-          <p className="text-lg mb-4">
-            Chaining allows multiple asynchronous operations to run in sequence. Each{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">then()</code> returns a new promise that can chain the next operation.
-          </p>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Promise Chaining
+          </h2>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm overflow-x-auto">
+          <pre className="bg-gray-100 dark:bg-gray-700 border-l-4 border-[#1a5276] dark:border-blue-400 p-4 rounded-lg text-sm overflow-x-auto">
 {`let chainPromise = new Promise(function(resolve, reject) {
   resolve(5);
 });
@@ -144,40 +151,33 @@ chainPromise
   })
   .then(function(num) {
       console.log("Third then:", num);
-  });
-// Output:
-// First then: 5
-// Second then: 10
-// Third then: 30`}
+  });`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className="border-gray-300 dark:border-gray-600 my-8" />
 
         {/* Key Points */}
         <section className="mb-8">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Key Points</h2>
-          <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>Promises simplify handling of asynchronous code.</li>
-            <li>They prevent <strong className="text-blue-600">callback hell</strong> and make async code easier to manage.</li>
-            <li>
-              Use <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">then()</code> for success and{" "}
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">catch()</code> for errors.
-            </li>
-            <li>
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">finally()</code> runs after completion,
-              regardless of success or failure.
-            </li>
+          <h2 className="text-2xl font-semibold mb-3 text-[#0d47a1] dark:text-[#64b5f6]">
+            🔹 Key Points
+          </h2>
+
+          <ul className="list-disc list-inside ml-4 mb-6 text-lg space-y-2">
+            <li>Promises simplify async code management.</li>
+            <li>They prevent callback hell.</li>
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">then()</code> for success handling.</li>
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">catch()</code> for errors.</li>
+            <li><code className="bg-gray-100 dark:bg-gray-600 px-1.5 rounded">finally()</code> always executes.</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
-
         {/* Footer */}
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        <footer className="text-center text-sm mt-10 text-gray-600 dark:text-gray-400">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> November 2025
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Author:</strong> Bhupendra Singh
+            <br />
+            <strong className="text-blue-600 dark:text-[#4db6ac]">Upload Date:</strong> November 2025
           </p>
         </footer>
       </div>

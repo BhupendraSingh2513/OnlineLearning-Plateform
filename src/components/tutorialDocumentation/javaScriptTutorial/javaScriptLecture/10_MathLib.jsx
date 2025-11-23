@@ -1,90 +1,166 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const MathLib = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
       {/* MAIN CARD */}
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-all duration-300 ${
+          darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"
+        }`}
+      >
+        {/* HEADER */}
+        <h1
+          className={`text-3xl sm:text-4xl font-bold text-center mb-6 ${
+            darkMode ? "text-blue-300" : "text-[#1a5276]"
+          }`}
+        >
           🧮 JavaScript Math Library
         </h1>
-        <p className="text-lg mb-6 text-gray-800 text-center">
-          The <strong className="text-blue-600">Math</strong> object in JavaScript provides
-          mathematical constants and functions that help perform accurate calculations and data
-          analysis in your code.
+
+        <p
+          className={`text-lg mb-6 text-center ${
+            darkMode ? "text-gray-300" : "text-[#222]"
+          }`}
+        >
+          The{" "}
+          <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+            Math
+          </strong>{" "}
+          object provides mathematical constants and functions to perform
+          accurate calculations in JavaScript.
         </p>
 
-        <hr className="border-gray-300 my-8" />
+        <hr
+          className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`}
+        />
 
-        {/* Common Math Methods */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        {/* COMMON MATH METHODS */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Common Math Methods
         </h2>
-        <ul className="list-disc list-inside ml-4 mb-8 text-lg">
+
+        <ul
+          className={`list-disc list-inside ml-4 mb-8 text-lg ${
+            darkMode ? "text-gray-300" : "text-[#222]"
+          }`}
+        >
           {[
-            "Math.abs(x) - Returns the absolute value of x.",
-            "Math.acos(x) - Returns the arccosine of x, in radians.",
-            "Math.asin(x) - Returns the arcsine of x, in radians.",
-            "Math.atan(x) - Returns the arctangent of x, in radians.",
-            "Math.atan2(y, x) - Returns the arctangent of the quotient of its arguments.",
-            "Math.ceil(x) - Rounds x up to the nearest integer.",
-            "Math.cos(x) - Returns the cosine of x (x is in radians).",
-            "Math.exp(x) - Returns eˣ, where e is Euler’s number.",
-            "Math.floor(x) - Rounds x down to the nearest integer.",
-            "Math.log(x) - Returns the natural logarithm (base e) of x.",
-            "Math.max(...args) - Returns the largest of zero or more numbers.",
-            "Math.min(...args) - Returns the smallest of zero or more numbers.",
-            "Math.pow(base, exponent) - Returns base raised to the power of exponent.",
-            "Math.random() - Returns a pseudo-random number between 0 and 1.",
-            "Math.round(x) - Rounds x to the nearest integer.",
-            "Math.sin(x) - Returns the sine of x (x is in radians).",
-            "Math.sqrt(x) - Returns the square root of x.",
-            "Math.tan(x) - Returns the tangent of x (x is in radians).",
-          ].map((text, index) => (
-            <li key={index} className="mb-1">
-              <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">
-                {text.split(" - ")[0]}
+            "Math.abs(x) - Absolute value",
+            "Math.acos(x) - Arccosine (radians)",
+            "Math.asin(x) - Arcsine (radians)",
+            "Math.atan(x) - Arctangent (radians)",
+            "Math.atan2(y, x) - Angle from x to y",
+            "Math.ceil(x) - Round up",
+            "Math.cos(x) - Cosine (radians)",
+            "Math.exp(x) - e^x",
+            "Math.floor(x) - Round down",
+            "Math.log(x) - Natural log",
+            "Math.max(...args) - Largest number",
+            "Math.min(...args) - Smallest number",
+            "Math.pow(x, n) - x raised to power n",
+            "Math.random() - Random number (0 to 1)",
+            "Math.round(x) - Nearest integer",
+            "Math.sin(x) - Sine (radians)",
+            "Math.sqrt(x) - Square root",
+            "Math.tan(x) - Tangent (radians)",
+          ].map((item, i) => (
+            <li key={i}>
+              <code
+                className={`px-1.5 py-0.5 rounded ${
+                  darkMode
+                    ? "bg-gray-700 text-red-400"
+                    : "bg-gray-100 text-red-600"
+                }`}
+              >
+                {item.split(" - ")[0]}
               </code>{" "}
-              {text.split(" - ")[1]}
+              – {item.split(" - ")[1]}
             </li>
           ))}
         </ul>
 
-        <hr className="border-gray-300 my-8" />
+        <hr
+          className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`}
+        />
 
-        {/* Example Section */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Example</h2>
-        <pre className="bg-gray-100 text-[#1a5276] p-5 rounded-xl overflow-x-auto text-base shadow-inner mb-8">
-{`let num = -5.7;
-let absoluteValue = Math.abs(num);     // 5.7
-let roundedValue = Math.round(num);    // -6
-let randomValue = Math.random();       // Random number between 0 and 1
-let powerValue = Math.pow(2, 3);       // 8
-let squareRoot = Math.sqrt(16);        // 4
+        {/* EXAMPLE */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
+          🔹 Example
+        </h2>
 
-console.log("Absolute Value:", absoluteValue);
-console.log("Rounded Value:", roundedValue);
-console.log("Random Value:", randomValue);
-console.log("2 to the power of 3:", powerValue);
-console.log("Square Root of 16:", squareRoot);`}
-        </pre>
+        <pre
+          className={`rounded-xl p-5 overflow-x-auto text-base shadow mb-8 ${
+            darkMode
+              ? "bg-gray-900 text-gray-100"
+              : "bg-gray-100 text-[#1a5276]"
+          }`}
+        >{`let num = -5.7;
 
-        <hr className="border-gray-300 my-8" />
+console.log(Math.abs(num));   // 5.7
+console.log(Math.round(num)); // -6
+console.log(Math.random());   // Random (0-1)
+console.log(Math.pow(2, 3));  // 8
+console.log(Math.sqrt(16));   // 4`}</pre>
 
-        {/* Summary */}
-        <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+        <hr
+          className={`${darkMode ? "border-gray-600" : "border-gray-300"} my-8`}
+        />
+
+        {/* SUMMARY */}
+        <h2
+          className={`text-2xl font-semibold mb-3 ${
+            darkMode ? "text-blue-300" : "text-[#0d47a1]"
+          }`}
+        >
           🔹 Summary
         </h2>
-        <p className="text-lg mb-8">
-          The <strong className="text-blue-600">Math</strong> object is an integral part of
-          JavaScript — helping developers perform essential calculations, trigonometric operations,
-          and random number generation for data science, graphics, and animations.
+
+        <p
+          className={`text-lg mb-8 ${
+            darkMode ? "text-gray-300" : "text-[#222]"
+          }`}
+        >
+          The{" "}
+          <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+            Math
+          </strong>{" "}
+          object is essential for calculations, trigonometry, rounding, and
+          random number generation — useful in data science, graphics, games,
+          and animations.
         </p>
 
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        {/* FOOTER */}
+        <footer
+          className={`text-center text-sm mt-10 ${
+            darkMode ? "text-gray-300" : "text-gray-600"
+          }`}
+        >
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> October 2025
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+              Author:
+            </strong>{" "}
+            Bhupendra Singh
+            <br />
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+              Upload Date:
+            </strong>{" "}
+            October 2025
           </p>
         </footer>
       </div>

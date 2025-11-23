@@ -1,97 +1,78 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const SyncVsAsync = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-all duration-300 ${
+          darkMode
+            ? "bg-gray-800 border-gray-400"
+            : "bg-white border-[#1a5276]"
+        }`}
+      >
+        {/* Main Title */}
         <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-8">
           ⚙️ Synchronous vs Asynchronous JavaScript
         </h1>
 
-        {/* Synchronous Section */}
+        {/* Synchronous */}
         <section>
           <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
             🔹 Synchronous JavaScript
           </h2>
           <p className="text-lg mb-4">
-            <strong className="text-blue-600">Definition:</strong> Synchronous JavaScript executes{" "}
-            <strong className="text-blue-600">line by line</strong> — each statement waits for the
-            previous one to finish before running the next. This is called{" "}
-            <strong className="text-blue-600">blocking execution</strong>.
+            <strong className="text-blue-600">Definition:</strong> Executes{" "}
+            <strong className="text-blue-600">line by line</strong> — each operation
+            blocks the next one until finished.
           </p>
 
-          <h3 className="text-xl font-semibold text-[#1a5276] mt-5 mb-2">🧩 Example:</h3>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
+          <h3 className="text-xl font-semibold text-[#1a5276] mt-4 mb-2">
+            🧩 Example:
+          </h3>
+          <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto mb-4">
 {`console.log("Task 1");
 console.log("Task 2");
 console.log("Task 3");`}
           </pre>
 
-          <p className="text-lg mb-4">
-            Each line waits for the previous one to complete before executing.
-          </p>
-
           <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>Normal function execution</li>
-            <li>Loops (for, while, do-while)</li>
-            <li>Conditionals (if-else)</li>
+            <li>Normal functions</li>
+            <li>Loops</li>
+            <li>Conditionals</li>
           </ul>
-
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
-{`function greet() {
-  console.log("Hello Bhupendra!");
-}
-greet();
-
-for(let i = 1; i <= 3; i++) {
-  console.log("Count:", i);
-}`}
-          </pre>
-
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-8">
-{`Hello Bhupendra!
-Count: 1
-Count: 2
-Count: 3`}
-          </pre>
         </section>
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Asynchronous Section */}
+        {/* Asynchronous */}
         <section>
           <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
             🔹 Asynchronous JavaScript
           </h2>
           <p className="text-lg mb-4">
-            <strong className="text-blue-600">Definition:</strong> Asynchronous JavaScript allows code
-            to run <strong className="text-blue-600">without waiting</strong> for previous operations to
-            complete — enabling <strong className="text-blue-600">non-blocking execution</strong>.
+            Allows execution without blocking — work happens in the{" "}
+            <strong className="text-blue-600">background</strong>.
           </p>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
+          <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto mb-4">
 {`console.log("Task 1");
 
 setTimeout(() => {
-  console.log("Task 2 (after delay)");
+  console.log("Task 2 after delay");
 }, 2000);
 
 console.log("Task 3");`}
           </pre>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-6">
-{`Task 1
-Task 3
-Task 2 (after delay)`}
-          </pre>
-
-          <p className="text-lg mb-6">
-            The <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">setTimeout()</code>{" "}
-            function runs asynchronously — it doesn't block the rest of the code.
-          </p>
-
           <h3 className="text-xl font-semibold text-[#1a5276] mb-2">
-            🧠 Types of Asynchronous JavaScript:
+            🧠 Types of Asynchronous Code
           </h3>
           <ul className="list-disc list-inside ml-4 mb-6 text-lg">
             <li>Callbacks</li>
@@ -99,87 +80,53 @@ Task 2 (after delay)`}
             <li>Async / Await</li>
           </ul>
 
-          {/* Callbacks */}
-          <h3 className="text-xl font-semibold text-[#1a5276] mb-2">1️⃣ Callbacks</h3>
-          <p className="text-lg mb-4">
-            A callback is a function passed as an argument to another function, executed later.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
+          {/* Callback Example */}
+          <h3 className="text-xl font-semibold text-[#1a5276] mb-2">
+            1️⃣ Callback Example
+          </h3>
+          <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto mb-8">
 {`function fetchData(callback) {
-  console.log("Fetching data...");
-  setTimeout(() => {
-    callback("Data received!");
-  }, 2000);
+  setTimeout(() => callback("Data loaded"), 2000);
 }
 
-function displayData(data) {
+function display(data) {
   console.log(data);
 }
 
-fetchData(displayData);`}
+fetchData(display);`}
           </pre>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-8">
-{`Fetching data...
-Data received!`}
-          </pre>
-
-          {/* Promises */}
+          {/* Promise Example */}
           <h3 className="text-xl font-semibold text-[#1a5276] mb-2">2️⃣ Promises</h3>
-          <p className="text-lg mb-4">
-            A <strong className="text-blue-600">Promise</strong> represents the result of an async operation,
-            which can be <strong>Pending</strong>, <strong>Fulfilled</strong>, or <strong>Rejected</strong>.
-          </p>
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
-{`const promise = new Promise((resolve, reject) => {
-  let success = true;
-  setTimeout(() => {
-    if (success) resolve("Promise resolved successfully!");
-    else reject("Promise rejected!");
-  }, 2000);
+          <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto mb-8">
+{`const promise = new Promise((resolve) => {
+  setTimeout(() => resolve("Promise resolved!"), 2000);
 });
 
-promise
-  .then((message) => console.log(message))
-  .catch((error) => console.log(error));`}
+promise.then(res => console.log(res));`}
           </pre>
 
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-8">
-{`Promise resolved successfully!`}
-          </pre>
-
-          {/* Async/Await */}
-          <h3 className="text-xl font-semibold text-[#1a5276] mb-2">3️⃣ Async / Await</h3>
-          <p className="text-lg mb-4">
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">async</code> and{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">await</code> simplify
-            asynchronous code, making it look synchronous but still non-blocking.
-          </p>
-
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-4 overflow-x-auto">
-{`async function fetchUser() {
-  console.log("Fetching user...");
-  let user = await new Promise((resolve) =>
-    setTimeout(() => resolve("User data loaded!"), 2000)
+          {/* Async Await Example */}
+          <h3 className="text-xl font-semibold text-[#1a5276] mb-2">3️⃣ Async Await</h3>
+          <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto mb-8">
+{`async function getData() {
+  const data = await new Promise((resolve) =>
+    setTimeout(() => resolve("Async/Await done!"), 2000)
   );
-  console.log(user);
+  console.log(data);
 }
-
-fetchUser();`}
-          </pre>
-
-          <pre className="bg-gray-100 border-l-4 border-[#1a5276] p-4 rounded-lg text-sm mb-8">
-{`Fetching user...
-User data loaded!`}
+getData();`}
           </pre>
         </section>
 
         <hr className="border-gray-300 my-8" />
 
-        {/* Differences Table */}
+        {/* Table */}
         <section>
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">💡 Key Differences</h2>
-          <div className="overflow-x-auto">
+          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+            💡 Key Differences
+          </h2>
+          <div className="overflow-x-auto mb-6">
             <table className="w-full border border-gray-400 text-center text-lg">
               <thead className="bg-[#1a5276] text-white">
                 <tr>
@@ -188,35 +135,39 @@ User data loaded!`}
                   <th className="p-3 border">Asynchronous</th>
                 </tr>
               </thead>
-              <tbody className="text-[#222]">
+              <tbody
+                className={`${darkMode ? "text-gray-100" : "text-[#222]"}`}
+              >
                 <tr>
                   <td className="border p-2">Execution</td>
-                  <td className="border p-2">Line-by-line, blocking</td>
-                  <td className="border p-2">Non-blocking, parallel</td>
+                  <td className="border p-2">Blocking</td>
+                  <td className="border p-2">Non-blocking</td>
                 </tr>
                 <tr>
                   <td className="border p-2">Performance</td>
-                  <td className="border p-2">Slower for heavy tasks</td>
-                  <td className="border p-2">Faster (background tasks)</td>
+                  <td className="border p-2">Slow for heavy tasks</td>
+                  <td className="border p-2">Efficient for delays</td>
                 </tr>
                 <tr>
-                  <td className="border p-2">Example Functions</td>
-                  <td className="border p-2">Normal functions, loops</td>
-                  <td className="border p-2">setTimeout, fetch, promises</td>
+                  <td className="border p-2">Uses</td>
+                  <td className="border p-2">Loops & normal code</td>
+                  <td className="border p-2">APIs, fetch, timers</td>
                 </tr>
                 <tr>
-                  <td className="border p-2">Use Case</td>
-                  <td className="border p-2">Simple sequential logic</td>
-                  <td className="border p-2">APIs, delays, data fetching</td>
+                  <td className="border p-2">User Experience</td>
+                  <td className="border p-2">May freeze UI</td>
+                  <td className="border p-2">Smooth UI</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        {/* Footer */}
+        <footer className="text-center opacity-80 text-sm mt-10">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
+            <strong className="text-blue-600">Author:</strong> Bhupendra Singh
+            <br />
             <strong className="text-blue-600">Upload Date:</strong> October 2025
           </p>
         </footer>

@@ -1,50 +1,95 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../../../../contexts/ThemeContext";
 
 const InlineEvent = () => {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <div className="min-h-screen w-full bg-[#f5f7fa] text-[#222] py-10 px-6">
-      <div className="w-full bg-white shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 border-[#1a5276]">
-        <h1 className="text-3xl sm:text-4xl font-bold text-center text-[#1a5276] mb-6">
+    <div
+      className={`min-h-screen w-full py-10 px-6 transition-all duration-300 ${
+        darkMode ? "bg-gray-900 text-gray-100" : "bg-[#f5f7fa] text-[#222]"
+      }`}
+    >
+      <div
+        className={`w-full shadow-lg rounded-none sm:rounded-xl p-10 sm:p-12 border-t-4 transition-all duration-300 leading-relaxed ${
+          darkMode ? "bg-gray-800 border-blue-400" : "bg-white border-[#1a5276]"
+        }`}
+      >
+        <h1
+          className={`text-3xl sm:text-4xl font-bold text-center mb-6 ${
+            darkMode ? "text-blue-300" : "text-[#1a5276]"
+          }`}
+        >
           ⚡ Inline Event Handlers in JavaScript
         </h1>
 
         {/* Definition */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+          <h2
+            className={`text-2xl font-semibold mb-3 ${
+              darkMode ? "text-blue-300" : "text-[#0d47a1]"
+            }`}
+          >
             🔹 Definition
           </h2>
           <p className="text-lg mb-4">
-            An <strong className="text-blue-600">inline event handler</strong> allows JavaScript
-            code to be executed directly within an HTML element using attributes like{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">onClick</code>,{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">onMouseOver</code>, etc.
-            It runs when a specific event occurs on that element.
+            An{" "}
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+              inline event handler
+            </strong>{" "}
+            allows JavaScript code to be executed directly within an HTML element using
+            attributes like{" "}
+            <code className="bg-gray-100 dark:bg-gray-700 text-red-500 px-1.5 py-0.5 rounded">
+              onClick
+            </code>
+            ,{" "}
+            <code className="bg-gray-100 dark:bg-gray-700 text-red-500 px-1.5 py-0.5 rounded">
+              onMouseOver
+            </code>{" "}
+            etc.
           </p>
 
-          <div className="bg-green-50 border-l-4 border-green-700 p-5 rounded-xl shadow-sm">
-            <p className="font-semibold mb-2 text-[#1a5276]">Example:</p>
-            <pre className="bg-[#f8f9fa] border-l-4 border-green-700 p-3 rounded-xl text-sm overflow-x-auto">
+          <div
+            className={`p-5 rounded-xl shadow-sm border-l-4 ${
+              darkMode
+                ? "bg-gray-700 border-green-400"
+                : "bg-green-50 border-green-700"
+            }`}
+          >
+            <p className="font-semibold mb-2">
+              Example:
+            </p>
+            <pre className="bg-gray-200 dark:bg-gray-900 border-l-4 dark:border-green-500 border-green-700 p-3 rounded-xl text-sm overflow-x-auto">
 {`<button onclick="alert('Hello!')">Click Me</button>`}
             </pre>
-            <p className="mt-2 text-lg">
-              <strong className="text-blue-600">Output:</strong> Clicking the button shows an alert box saying <em>"Hello!"</em>
-            </p>
           </div>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Syntax */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Syntax</h2>
-          <div className="bg-amber-50 border-l-4 border-[#ef6c00] p-4 rounded-xl mb-5">
-            <pre className="text-sm text-gray-800 overflow-x-auto">
+          <h2
+            className={`text-2xl font-semibold mb-3 ${
+              darkMode ? "text-blue-300" : "text-[#0d47a1]"
+            }`}
+          >
+            🔹 Syntax
+          </h2>
+          <div
+            className={`p-4 rounded-xl mb-5 border-l-4 ${
+              darkMode
+                ? "bg-gray-700 border-orange-500"
+                : "bg-amber-50 border-[#ef6c00]"
+            }`}
+          >
+            <pre className="text-sm overflow-x-auto">
 {`<tagname onevent="JavaScript Code">Content</tagname>`}
             </pre>
           </div>
 
-          <p className="text-lg font-semibold mb-2 text-[#1a5276]">Example:</p>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#0d47a1] p-3 rounded-xl text-sm overflow-x-auto">
+          <p className="text-lg font-semibold mb-2">Example:</p>
+          <pre className="bg-gray-200 dark:bg-gray-900 border-l-4 dark:border-blue-400 border-[#0d47a1] p-3 rounded-xl text-sm overflow-x-auto">
 {`<button onclick="myFunction()">Click Here</button>
 
 <script>
@@ -55,45 +100,47 @@ const InlineEvent = () => {
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Types */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
+          <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
             🔹 Common Types of Inline Event Handlers
           </h2>
-          <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onclick</code> – Triggered when the user clicks.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">ondblclick</code> – Triggered when the user double-clicks.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onmouseover</code> – Mouse moves over element.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onmouseout</code> – Mouse leaves element.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onkeydown</code> / <code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onkeyup</code> – Key pressed or released.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onchange</code> – When input or dropdown value changes.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onfocus</code> – Input field gains focus.</li>
-            <li><code className="bg-gray-100 text-red-600 px-1 py-0.5 rounded">onload</code> – Page or image finishes loading.</li>
+          <ul className="list-disc list-inside ml-4 text-lg">
+            <li><code className="inline-code">onclick</code> – Click event</li>
+            <li><code className="inline-code">ondblclick</code> – Double click</li>
+            <li><code className="inline-code">onmouseover</code> – Mouse enters</li>
+            <li><code className="inline-code">onmouseout</code> – Mouse leaves</li>
+            <li><code className="inline-code">onkeydown / onkeyup</code> – Key press</li>
+            <li><code className="inline-code">onchange</code> – Input changed</li>
+            <li><code className="inline-code">onfocus</code> – Focus gained</li>
+            <li><code className="inline-code">onload</code> – Page loads</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Examples */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Examples</h2>
+          <h2 className={`text-2xl font-semibold mb-3 ${darkMode ? "text-blue-300" : "text-[#0d47a1]"}`}>
+            🔹 Examples
+          </h2>
 
-          <h3 className="text-xl font-semibold text-[#1565c0] mb-2">1️⃣ Using onclick</h3>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#1a5276] p-3 rounded-xl text-sm overflow-x-auto mb-6">
+          <h3 className="text-xl font-semibold mb-2">1️⃣ onclick</h3>
+          <pre className="example-pre">
 {`<button onclick="alert('Welcome to Inline Event Handling!')">Click Me</button>`}
           </pre>
 
-          <h3 className="text-xl font-semibold text-[#1565c0] mb-2">2️⃣ Using onmouseover and onmouseout</h3>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#1a5276] p-3 rounded-xl text-sm overflow-x-auto mb-6">
+          <h3 className="text-xl font-semibold mb-2">2️⃣ onmouseover / onmouseout</h3>
+          <pre className="example-pre">
 {`<h2 onmouseover="this.style.color='red'" onmouseout="this.style.color='black'">
   Hover over me!
 </h2>`}
           </pre>
 
-          <h3 className="text-xl font-semibold text-[#1565c0] mb-2">3️⃣ Using onchange</h3>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#1a5276] p-3 rounded-xl text-sm overflow-x-auto mb-6">
+          <h3 className="text-xl font-semibold mb-2">3️⃣ onchange</h3>
+          <pre className="example-pre">
 {`<select onchange="alert('You selected: ' + this.value)">
   <option>Apple</option>
   <option>Banana</option>
@@ -101,46 +148,44 @@ const InlineEvent = () => {
 </select>`}
           </pre>
 
-          <h3 className="text-xl font-semibold text-[#1565c0] mb-2">4️⃣ Using onkeydown and onkeyup</h3>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#1a5276] p-3 rounded-xl text-sm overflow-x-auto">
+          <h3 className="text-xl font-semibold mb-2">4️⃣ keydown / keyup</h3>
+          <pre className="example-pre">
 {`<input type="text" onkeydown="console.log('Key Pressed')" 
 onkeyup="console.log('Key Released')" placeholder="Type something...">`}
           </pre>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
-        {/* Advantages & Disadvantages */}
+        {/* Pros & Cons */}
         <section className="mb-10">
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-            🔹 Advantages of Inline Event Handlers
-          </h2>
+          <h2 className="section-title">🔹 Advantages</h2>
           <ul className="list-disc list-inside ml-4 mb-6 text-lg">
-            <li>Simple and easy for small scripts.</li>
-            <li>Useful for quick demos or testing.</li>
-            <li>Allows embedding JavaScript directly in HTML.</li>
+            <li>Quick and simple for small tasks</li>
+            <li>Useful in basic demos or testing</li>
           </ul>
 
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">
-            🔹 Disadvantages of Inline Event Handlers
-          </h2>
+          <h2 className="section-title">🔹 Disadvantages</h2>
           <ul className="list-disc list-inside ml-4 text-lg">
-            <li>Not suitable for large projects.</li>
-            <li>Mixes HTML and JS — reduces readability.</li>
-            <li>Difficult to maintain and debug.</li>
+            <li>Difficult to maintain in large projects</li>
+            <li>HTML and JavaScript become mixed</li>
+            <li>Not scalable for production apps</li>
           </ul>
         </section>
 
-        <hr className="border-gray-300 my-8" />
+        <hr className={`${darkMode ? "border-gray-700" : "border-gray-300"} my-8`} />
 
         {/* Best Practice */}
         <section>
-          <h2 className="text-2xl font-semibold text-[#0d47a1] mb-3">🔹 Best Practice</h2>
+          <h2 className="section-title">🔹 Best Practice</h2>
           <p className="text-lg mb-3">
-            Instead of inline attributes, use{" "}
-            <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded">addEventListener()</code> for clean and maintainable code:
+            Use{" "}
+            <code className="bg-gray-100 dark:bg-gray-700 text-red-500 px-1 py-0.5 rounded">
+              addEventListener()
+            </code>{" "}
+            instead of inline events:
           </p>
-          <pre className="bg-[#f8f9fa] border-l-4 border-[#1a5276] p-3 rounded-xl text-sm overflow-x-auto">
+          <pre className="example-pre">
 {`<button id="btn">Click Me</button>
 
 <script>
@@ -151,10 +196,17 @@ onkeyup="console.log('Key Released')" placeholder="Type something...">`}
           </pre>
         </section>
 
-        <footer className="text-center text-gray-600 text-sm mt-10">
+        {/* Footer */}
+        <footer className="text-center text-sm mt-10 opacity-80">
           <p>
-            <strong className="text-blue-600">Author:</strong> Bhupendra Singh <br />
-            <strong className="text-blue-600">Upload Date:</strong> October 2025
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+              Author:
+            </strong>{" "}
+            Bhupendra Singh <br />
+            <strong className={darkMode ? "text-blue-300" : "text-blue-600"}>
+              Upload Date:
+            </strong>{" "}
+            October 2025
           </p>
         </footer>
       </div>
