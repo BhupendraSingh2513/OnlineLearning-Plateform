@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import CourseCard from "./layout/CourseCard";
 import {
   BookOpen,
@@ -12,6 +13,8 @@ import {
 } from "lucide-react";
 
 export const Home = () => {
+  const navigate = useNavigate();
+
   const stats = [
     {
       title: "Courses Enrolled",
@@ -141,7 +144,10 @@ export const Home = () => {
               ))}
             </div>
             <div className="mt-6 sm:mt-8 animate-fade-in-up">
-              <button className="w-full sm:w-auto px-6 sm:px-8 py-2 sm:py-3 bg-white text-indigo-600 font-semibold rounded-full hover:bg-gray-100 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 text-sm sm:text-base hover:shadow-indigo-500/25">
+              <button
+                onClick={() => navigate('/courses')}
+                className="w-full sm:w-auto px-6 sm:px-8 py-2 sm:py-3 bg-white text-indigo-600 font-semibold rounded-full hover:bg-gray-100 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 text-sm sm:text-base hover:shadow-indigo-500/25"
+              >
                 Start Learning Now
               </button>
             </div>
